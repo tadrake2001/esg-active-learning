@@ -899,7 +899,7 @@ with TAB3:
                     picked = uncertainty_select(df, int(topk), cfg, round_adapter)
                     cols = ["rid", "report", "page", "sentence", "uncert"] + PRED_COLS
                 cands = picked[cols].copy()
-                cands["label"] = cands["rid"].map(st.session_state.oracle).fillna("")
+                cands["label"] = [st.session_state.oracle.get(r, "") for r in cands["rid"]]
                 os.makedirs(os.path.dirname(sel_file), exist_ok=True)
                 cands.to_csv(sel_file, index=False, encoding="utf-8-sig")
                 st.session_state.cands = cands

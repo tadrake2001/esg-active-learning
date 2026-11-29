@@ -20,3 +20,12 @@ checkpoint-*/
 # Bí mật
 .env
 *.pem
+
+# Kết quả đóng gói / kho nhãn chuyên gia
+exports/
+label_bank.csv
+run.log
+
+# Kết quả thí nghiệm được commit có chủ đích
+!results/**/label_bank.csv
+!results/**/run.log
