@@ -2,8 +2,8 @@
 # Cài môi trường cho av3 trên máy thuê RTX 5090.
 # Dùng:  bash env/setup_5090.sh            (từ thư mục gốc repo)
 # Biến tuỳ chọn:
-#   CUDA_TAG=cu132|cu130   wheel PyTorch (mặc định cu132 = CUDA 13.2, torch >= 2.12; khuyến nghị driver >= 595)
-#   TORCH_SPEC="torch==2.15.0"   ghim bản torch cụ thể (mặc định torch>=2.12)
+#   CUDA_TAG=cu130|cu132   wheel PyTorch (mặc định cu130 = CUDA 13.0, cần driver >= 580; cu132 khuyến nghị driver >= 595)
+#   TORCH_SPEC="torch==2.14.1"   ghim bản torch cụ thể (mặc định torch>=2.9; index cu130 có 2.9 → 2.14.1)
 #   WITH_LIGER=1           cài thêm liger-kernel
 #   MODEL_DIR=Qwen3-4B     nơi tải model
 #   SKIP_MODEL=1           không tải model
@@ -13,11 +13,11 @@ cd "$(dirname "$0")/.."
 echo "== GPU / driver"
 nvidia-smi --query-gpu=name,driver_version,memory.total,compute_cap --format=csv
 DRV_MAJOR=$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -1 | cut -d. -f1)
-CUDA_TAG=${CUDA_TAG:-cu132}
-TORCH_SPEC=${TORCH_SPEC:-"torch>=2.12"}
-# CUDA 13.x cần driver nhánh >= 580; CUDA 13.2 GA khuyến nghị >= 595.45.04
+CUDA_TAG=${CUDA_TAG:-cu130}
+TORCH_SPEC=${TORCH_SPEC:-"torch>=2.9"}
+# CUDA 13.0 cần driver >= 580 (13.0 GA: >= 580.65.06); CUDA 13.2 GA khuyến nghị >= 595.45.04
 if [ "$DRV_MAJOR" -lt 580 ]; then
-  echo "!! Driver $DRV_MAJOR < 580: không chạy được CUDA 13.x. Chọn image/máy có driver >= 595."
+  echo "!! Driver $DRV_MAJOR < 580: không chạy được CUDA 13.x. Chọn image/máy có driver >= 580."
   exit 1
 fi
 if [ "$CUDA_TAG" = "cu132" ] && [ "$DRV_MAJOR" -lt 595 ]; then

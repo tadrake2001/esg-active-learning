@@ -11,7 +11,7 @@ Hai chiến lược chạy cùng code, cùng dữ liệu và cùng hyper-params,
 
 ```
 src/av3.py                 App Streamlit: train LoRA, đánh giá, chọn mẫu, gán nhãn, so sánh
-env/setup_5090.sh          Cài môi trường trên máy RTX 5090 (driver, torch CUDA 13.2, thư viện, tải model)
+env/setup_5090.sh          Cài môi trường trên máy RTX 5090 (driver, torch CUDA 13.0, thư viện, tải model)
 env/requirements-5090.txt  Thư viện Python (torch cài riêng trong setup)
 env/check_env.py           Kiểm tra driver / CUDA / sm_120 / bitsandbytes / model, đo tốc độ
 env/save_4bit_base.py      (Tuỳ chọn, chỉ khi dùng 4-bit) lưu sẵn base dạng NF4
@@ -20,8 +20,9 @@ data/esg_master.csv        Dữ liệu: 500 train / 1500 val / 998 test có nhã
 
 ## Cài đặt (RTX 5090)
 
-Yêu cầu: PyTorch ≥ 2.12 build **CUDA 13.2** (`cu132`), driver NVIDIA **≥ 595** (580–594 vẫn chạy nhờ minor-version compatibility), Python 3.11–3.13, ổ trống ≥ 40 GB.
-Không cần cài CUDA toolkit riêng: wheel PyTorch đã kèm runtime CUDA 13.2, máy chỉ cần driver.
+Yêu cầu: PyTorch 2.9–2.14 build **CUDA 13.0** (`cu130`), driver NVIDIA **≥ 580**, Python 3.10–3.13, ổ trống ≥ 40 GB.
+Không cần cài CUDA toolkit riêng: wheel PyTorch đã kèm runtime CUDA 13.0, máy chỉ cần driver.
+PyTorch đã ngừng build CUDA 13.0 từ 2.15; muốn torch mới hơn thì chạy `CUDA_TAG=cu132 bash env/setup_5090.sh` (driver ≥ 595).
 
 ```bash
 bash env/setup_5090.sh                      # tạo .venv, cài thư viện, tải Qwen/Qwen3-4B, chạy kiểm tra

@@ -30,7 +30,7 @@ def main():
     ap.add_argument("--model", default="")
     ap.add_argument("--load", action="store_true")
     ap.add_argument("--4bit", dest="four_bit", action="store_true")
-    ap.add_argument("--cuda", default="cu132", help="tag wheel torch mong đợi, vd. cu132 -> CUDA 13.2")
+    ap.add_argument("--cuda", default="cu130", help="tag wheel torch mong đợi, vd. cu130 -> CUDA 13.0")
     a = ap.parse_args()
 
     print(f"Python {sys.version.split()[0]}")
@@ -43,8 +43,7 @@ def main():
                                        "--format=csv,noheader"], text=True).strip()
         print(f"GPU: {out}")
         drv = int(out.split(",")[1].strip().split(".")[0])
-        line(OK if drv >= 595 else (WARN if drv >= 580 else FAIL),
-             f"Driver {drv} (CUDA 13.2 khuyến nghị >= 595; 580–594 chạy nhờ minor-version compatibility)")
+        line(OK if drv >= 580 else FAIL, f"Driver {drv} (CUDA 13.0 cần >= 580; CUDA 13.2 khuyến nghị >= 595)")
     except Exception as e:
         line(FAIL, f"Không chạy được nvidia-smi: {e}")
 
@@ -109,8 +108,8 @@ def main():
         line(OK, "paged_adamw_8bit chạy được")
     except Exception as e:
         # bf16 (mặc định av3) không dùng bitsandbytes -> chỉ cảnh báo
-        line(WARN, f"bitsandbytes lỗi – chỉ cần khi bật 4-bit. Nếu báo thiếu libbitsandbytes_cuda132: "
-                   f"thử BNB_CUDA_VERSION=130 hoặc nâng bitsandbytes: {e}")
+        line(WARN, f"bitsandbytes lỗi – chỉ cần khi bật 4-bit. Nếu báo thiếu libbitsandbytes_cuda130: "
+                   f"thử BNB_CUDA_VERSION=128 hoặc nâng bitsandbytes: {e}")
 
     # ---- Đĩa
     free_gb = shutil.disk_usage(".").free / 1e9
