@@ -1,0 +1,22 @@
+# Môi trường
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Model tải về (hf download) – vài GB, không commit
+Qwen3-*/
+Qwen3.5-*/
+*.safetensors
+*.bin
+*.gguf
+
+# Output khi chạy app: adapter LoRA, checkpoint, state, cache đánh giá
+qwen3_*lora*/
+av3_cache/
+checkpoint-*/
+*.deb
+
+# Bí mật
+.env
+*.pem

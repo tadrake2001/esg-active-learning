@@ -1,0 +1,17 @@
+# Thư viện cho src/av3.py trên RTX 5090 (Blackwell, sm_120).
+# torch KHÔNG nằm ở đây: cài riêng từ index PyTorch (xem setup_5090.sh) để lấy bản CUDA đúng.
+
+# transformers v5 có nhiều breaking change -> giữ v4 (>=4.56 có dtype=, logits_to_keep, Qwen3).
+transformers>=4.56,<5
+accelerate>=1.0          # bắt buộc cho device_map="auto"
+peft>=0.15
+trl                      # pip tự chọn bản tương thích transformers<5
+bitsandbytes>=0.45.3     # 0.45.3+ có kernel sm_120
+datasets
+huggingface_hub[hf_xet]  # lệnh `hf download`
+
+streamlit>=1.30
+numpy
+pandas
+openpyxl
+packaging
