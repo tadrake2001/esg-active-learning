@@ -1,0 +1,91 @@
+{"ts": 1795933452.3712301, "msg": "Khởi tạo xong", "root": "qwen3_4b_lora_random", "k": 100}
+{"ts": 1795933522.4491868, "msg": "=== Vòng 1 (random, K=100) ===", "root": "qwen3_4b_lora_random"}
+{"ts": 1795933522.4511814, "msg": "Train vòng 1", "n_train": 500, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1795933528.3660138, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1795933652.6465023, "msg": "Xong train vòng 1", "secs": "130", "adapter": "qwen3_4b_lora_random/round_01"}
+{"ts": 1795933654.7725356, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795933676.203296, "msg": "VAL vòng 1", "macro_f1": "0.7892", "acc": "0.8120"}
+{"ts": 1795933678.3318107, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795933691.8894155, "msg": "TEST vòng 1", "macro_f1": "0.7599", "acc": "0.8146"}
+{"ts": 1795933692.040026, "msg": "Đã chọn ngẫu nhiên 100 câu", "prefilled": 0, "file": "qwen3_4b_lora_random/selections/round_01_selected.csv"}
+{"ts": 1795935144.524204, "msg": "Kho nhãn: +100 mới, 0 ghi đè", "source": "merge random r1", "total": 100}
+{"ts": 1795935144.5259798, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 2", "train": 600}
+{"ts": 1795935158.9649441, "msg": "=== Vòng 2 (random, K=100) ===", "root": "qwen3_4b_lora_random"}
+{"ts": 1795935158.967114, "msg": "Train vòng 2", "n_train": 600, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1795935164.6435452, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795935320.2393372, "msg": "Xong train vòng 2", "secs": "161", "adapter": "qwen3_4b_lora_random/round_02"}
+{"ts": 1795935322.3694856, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795935343.4475124, "msg": "VAL vòng 2", "macro_f1": "0.8040", "acc": "0.8253"}
+{"ts": 1795935345.5737634, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795935359.19834, "msg": "TEST vòng 2", "macro_f1": "0.7702", "acc": "0.8206"}
+{"ts": 1795935359.355677, "msg": "Đã chọn ngẫu nhiên 100 câu", "prefilled": 0, "file": "qwen3_4b_lora_random/selections/round_02_selected.csv"}
+{"ts": 1795935441.899609, "msg": "Đã export", "file": "exports/av4_results_20261129_065719.tar.gz", "size_mb": "4.9", "adapters": "không", "items": "qwen3_4b_lora_random,av3_cache,label_bank.csv"}
+{"ts": 1795935875.434776, "msg": "Kho nhãn: +100 mới, 0 ghi đè", "source": "merge random r2", "total": 200}
+{"ts": 1795935875.436339, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 3", "train": 700}
+{"ts": 1795935893.4582393, "msg": "=== Vòng 3 (random, K=100) ===", "root": "qwen3_4b_lora_random"}
+{"ts": 1795935893.4603982, "msg": "Train vòng 3", "n_train": 700, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1795935898.9033988, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795936187.2782547, "msg": "Xong train vòng 3", "secs": "294", "adapter": "qwen3_4b_lora_random/round_03"}
+{"ts": 1795936189.4106977, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795936210.471456, "msg": "VAL vòng 3", "macro_f1": "0.7971", "acc": "0.8167"}
+{"ts": 1795936212.610404, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795936226.5809991, "msg": "TEST vòng 3", "macro_f1": "0.7589", "acc": "0.8106"}
+{"ts": 1795936226.7318482, "msg": "Đã chọn ngẫu nhiên 100 câu", "prefilled": 0, "file": "qwen3_4b_lora_random/selections/round_03_selected.csv"}
+{"ts": 1795936860.4458861, "msg": "Kho nhãn: +100 mới, 0 ghi đè", "source": "merge random r3", "total": 300}
+{"ts": 1795936860.4474587, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 4", "train": 800}
+{"ts": 1795936875.4156892, "msg": "=== Vòng 4 (random, K=100) ===", "root": "qwen3_4b_lora_random"}
+{"ts": 1795936875.4178543, "msg": "Train vòng 4", "n_train": 800, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1795936880.6988826, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795937213.0177598, "msg": "Xong train vòng 4", "secs": "338", "adapter": "qwen3_4b_lora_random/round_04"}
+{"ts": 1795937215.125215, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795937236.3869238, "msg": "VAL vòng 4", "macro_f1": "0.8023", "acc": "0.8240"}
+{"ts": 1795937238.5261493, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795937253.0080953, "msg": "TEST vòng 4", "macro_f1": "0.7667", "acc": "0.8176"}
+{"ts": 1795937253.1747322, "msg": "Đã chọn ngẫu nhiên 100 câu", "prefilled": 0, "file": "qwen3_4b_lora_random/selections/round_04_selected.csv"}
+{"ts": 1795937798.3017347, "msg": "Kho nhãn: +100 mới, 0 ghi đè", "source": "merge random r4", "total": 400}
+{"ts": 1795937798.303702, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 5", "train": 900}
+{"ts": 1795937800.8014753, "msg": "=== Vòng 5 (random, K=100) ===", "root": "qwen3_4b_lora_random"}
+{"ts": 1795937800.8035815, "msg": "Train vòng 5", "n_train": 900, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1795937806.1118848, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795938182.1486228, "msg": "Xong train vòng 5", "secs": "381", "adapter": "qwen3_4b_lora_random/round_05"}
+{"ts": 1795938184.2670171, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795938205.3487856, "msg": "VAL vòng 5", "macro_f1": "0.8041", "acc": "0.8267"}
+{"ts": 1795938207.4844956, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795938221.489669, "msg": "TEST vòng 5", "macro_f1": "0.7723", "acc": "0.8236"}
+{"ts": 1795938221.649723, "msg": "Đã chọn ngẫu nhiên 100 câu", "prefilled": 0, "file": "qwen3_4b_lora_random/selections/round_05_selected.csv"}
+{"ts": 1795938250.5040083, "msg": "Đã export", "file": "exports/av4_results_20261129_074404.tar.gz", "size_mb": "10.2", "adapters": "không", "items": "qwen3_4b_lora_random,av3_cache,label_bank.csv"}
+{"ts": 1795938320.7429302, "msg": "Kho nhãn: +100 mới, 0 ghi đè", "source": "merge random r5", "total": 500}
+{"ts": 1795938320.7447035, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 6", "train": 1000}
+{"ts": 1795938323.331989, "msg": "=== Vòng 6 (random, K=100) ===", "root": "qwen3_4b_lora_random"}
+{"ts": 1795938323.334195, "msg": "Train vòng 6", "n_train": 1000, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1795938328.6491847, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795938752.74312, "msg": "Xong train vòng 6", "secs": "429", "adapter": "qwen3_4b_lora_random/round_06"}
+{"ts": 1795938754.8454692, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795938775.884287, "msg": "VAL vòng 6", "macro_f1": "0.8137", "acc": "0.8353"}
+{"ts": 1795938778.012224, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795938791.373377, "msg": "TEST vòng 6", "macro_f1": "0.7663", "acc": "0.8206"}
+{"ts": 1795938791.5347807, "msg": "Đã chọn ngẫu nhiên 100 câu", "prefilled": 0, "file": "qwen3_4b_lora_random/selections/round_06_selected.csv"}
+{"ts": 1795938833.7334113, "msg": "Đã export", "file": "exports/av4_results_20261129_075346.tar.gz", "size_mb": "11.9", "adapters": "không", "items": "qwen3_4b_lora_random,av3_cache,label_bank.csv"}
+{"ts": 1795938897.6591408, "msg": "Kho nhãn: +100 mới, 0 ghi đè", "source": "merge random r6", "total": 600}
+{"ts": 1795938897.660816, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 7", "train": 1100}
+{"ts": 1795938900.0408416, "msg": "=== Vòng 7 (random, K=100) ===", "root": "qwen3_4b_lora_random"}
+{"ts": 1795938900.043056, "msg": "Train vòng 7", "n_train": 1100, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1795938905.3396142, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795939366.2992225, "msg": "Xong train vòng 7", "secs": "466", "adapter": "qwen3_4b_lora_random/round_07"}
+{"ts": 1795939368.4001722, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795939389.322287, "msg": "VAL vòng 7", "macro_f1": "0.8114", "acc": "0.8320"}
+{"ts": 1795939391.44279, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795939405.4912865, "msg": "TEST vòng 7", "macro_f1": "0.7688", "acc": "0.8216"}
+{"ts": 1795939405.6570408, "msg": "Đã chọn ngẫu nhiên 100 câu", "prefilled": 0, "file": "qwen3_4b_lora_random/selections/round_07_selected.csv"}
+{"ts": 1795939445.793415, "msg": "Đã export", "file": "exports/av4_results_20261129_080357.tar.gz", "size_mb": "13.6", "adapters": "không", "items": "qwen3_4b_lora_random,av3_cache,label_bank.csv"}
+{"ts": 1795939517.467127, "msg": "Kho nhãn: +100 mới, 0 ghi đè", "source": "merge random r7", "total": 700}
+{"ts": 1795939517.4690835, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 8", "train": 1200}
+{"ts": 1795939519.821475, "msg": "=== Vòng 8 (random, K=100) ===", "root": "qwen3_4b_lora_random"}
+{"ts": 1795939519.8236973, "msg": "Train vòng 8", "n_train": 1200, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1795939525.161317, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795940030.3139536, "msg": "Xong train vòng 8", "secs": "510", "adapter": "qwen3_4b_lora_random/round_08"}
+{"ts": 1795940032.4196339, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795940053.5544364, "msg": "VAL vòng 8", "macro_f1": "0.8083", "acc": "0.8307"}
+{"ts": 1795940055.6964645, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1795940068.5349264, "msg": "TEST vòng 8", "macro_f1": "0.7656", "acc": "0.8176"}
+{"ts": 1795940068.689226, "msg": "Đã chọn ngẫu nhiên 100 câu", "prefilled": 0, "file": "qwen3_4b_lora_random/selections/round_08_selected.csv"}

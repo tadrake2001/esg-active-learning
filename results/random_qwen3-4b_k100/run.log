@@ -1,0 +1,448 @@
+[06:25:22] === Vòng 1 (random, K=100) ===  (root=qwen3_4b_lora_random)
+[06:25:22] Train vòng 1  (n_train=500 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+[06:25:28] Đã load base  (model=Qwen3-4B mode=bf16 secs=3 attn=sdpa)
+Map:   0%|          | 0/500 [00:00<?, ? examples/s]
+Map: 100%|██████████| 500/500 [00:00<00:00, 1880.44 examples/s]
+Map: 100%|██████████| 500/500 [00:00<00:00, 1871.10 examples/s]
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+[W1129 06:25:48.925042277 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16580608, total: 33668726784).
+[W1129 06:25:49.707182585 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10289152, total: 33668726784).
+                                                
+{'loss': 1.9126, 'grad_norm': 0.5089876055717468, 'learning_rate': 9.535454568671704e-05, 'epoch': 0.8}
+                                                
+{'loss': 1.0604, 'grad_norm': 0.3201485276222229, 'learning_rate': 7.255050596080509e-05, 'epoch': 1.6}
+                                                
+{'loss': 1.005, 'grad_norm': 0.325040727853775, 'learning_rate': 4.0040700744808204e-05, 'epoch': 2.4}
+[W1129 06:26:49.755085474 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16580608, total: 33668726784).
+[W1129 06:26:49.322864008 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1900544, total: 33668726784).
+[W1129 06:26:50.109424695 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10289152, total: 33668726784).
+                                                
+{'loss': 0.9574, 'grad_norm': 0.32043367624282837, 'learning_rate': 1.1817390172633403e-05, 'epoch': 3.2}
+                                                 
+{'loss': 0.9582, 'grad_norm': 0.28518372774124146, 'learning_rate': 2.792181348726941e-08, 'epoch': 4.0}
+                                                 
+{'train_runtime': 115.8193, 'train_samples_per_second': 17.268, 'train_steps_per_second': 0.863, 'train_loss': 1.1787274169921875, 'epoch': 4.0}
+[06:27:32] Xong train vòng 1  (secs=130 adapter=qwen3_4b_lora_random/round_01)
+[06:27:34] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[W1129 06:27:37.570832884 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 06:27:48.479602412 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 06:27:50.915596403 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 06:27:50.177673258 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[06:27:56] VAL vòng 1  (macro_f1=0.7892 acc=0.8120)
+[06:27:58] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[06:28:11] TEST vòng 1  (macro_f1=0.7599 acc=0.8146)
+/workspace/esg-active-learning/src/av4.py:624: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  cands["label"] = cands["rid"].map(oracle).fillna("")
+[06:28:12] Đã chọn ngẫu nhiên 100 câu  (prefilled=0 file=qwen3_4b_lora_random/selections/round_01_selected.csv)
+== qwen3_4b_lora_random | vòng hiện tại: 1
+   có nhãn: train=500 val=1500 test=998 | pool chưa nhãn: 11500
+   adapter vòng 1: ✅ qwen3_4b_lora_random/round_01
+   mẫu vòng 1:    ✅ qwen3_4b_lora_random/selections/round_01_selected.csv
+ round  train_size  val_macro_f1  val_acc  test_macro_f1  test_acc
+     1         500        0.7892   0.8120         0.7599    0.8146
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_random/selections/round_01_selected.csv
+   rồi chạy:  python src/av4.py merge
+[06:52:38] === Vòng 2 (random, K=100) ===  (root=qwen3_4b_lora_random)
+[06:52:38] Train vòng 2  (n_train=600 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+[06:52:44] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+Map:   0%|          | 0/600 [00:00<?, ? examples/s]
+Map: 100%|██████████| 600/600 [00:00<00:00, 1768.44 examples/s]
+Map: 100%|██████████| 600/600 [00:00<00:00, 1761.20 examples/s]
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+                                                
+{'loss': 1.9897, 'grad_norm': 0.8433100581169128, 'learning_rate': 9.763875613614482e-05, 'epoch': 0.67}
+[W1129 06:53:30.050657184 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 33668726784).
+[W1129 06:53:36.756942603 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16580608, total: 33668726784).
+[W1129 06:53:36.350427277 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12386304, total: 33668726784).
+                                                
+{'loss': 1.1135, 'grad_norm': 0.301744282245636, 'learning_rate': 8.225859917710439e-05, 'epoch': 1.33}
+                                                
+{'loss': 1.0517, 'grad_norm': 0.35428574681282043, 'learning_rate': 5.698951697677498e-05, 'epoch': 2.0}
+[W1129 06:54:28.470761842 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10289152, total: 33668726784).
+                                                
+{'loss': 0.9968, 'grad_norm': 0.293434739112854, 'learning_rate': 2.9577787153200197e-05, 'epoch': 2.67}
+[W1129 06:54:40.708019960 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16580608, total: 33668726784).
+[W1129 06:54:40.212265204 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10289152, total: 33668726784).
+                                                 
+{'loss': 0.9717, 'grad_norm': 0.3233150839805603, 'learning_rate': 8.426519384872733e-06, 'epoch': 3.33}
+[W1129 06:55:04.021253194 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 16580608, total: 33668726784).
+[W1129 06:55:05.928814425 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 18677760, total: 33668726784).
+                                                 
+{'loss': 0.9618, 'grad_norm': 0.38464346528053284, 'learning_rate': 1.9668680847356735e-08, 'epoch': 4.0}
+                                                 
+{'train_runtime': 147.1317, 'train_samples_per_second': 16.312, 'train_steps_per_second': 0.816, 'train_loss': 1.1808627764383952, 'epoch': 4.0}
+[06:55:20] Xong train vòng 2  (secs=161 adapter=qwen3_4b_lora_random/round_02)
+[06:55:22] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[W1129 06:55:25.118975050 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 33668726784).
+[W1129 06:55:36.898831093 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 33668726784).
+[W1129 06:55:37.336780698 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 33668726784).
+[W1129 06:55:37.598208866 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 33668726784).
+[06:55:43] VAL vòng 2  (macro_f1=0.8040 acc=0.8253)
+[06:55:45] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[W1129 06:55:53.125087895 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10289152, total: 33668726784).
+[W1129 06:55:56.843621070 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10289152, total: 33668726784).
+[W1129 06:55:56.223113635 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10289152, total: 33668726784).
+[06:55:59] TEST vòng 2  (macro_f1=0.7702 acc=0.8206)
+[06:55:59] Đã chọn ngẫu nhiên 100 câu  (prefilled=0 file=qwen3_4b_lora_random/selections/round_02_selected.csv)
+== qwen3_4b_lora_random | vòng hiện tại: 2
+   có nhãn: train=600 val=1500 test=998 | pool chưa nhãn: 11400
+   adapter vòng 2: ✅ qwen3_4b_lora_random/round_02
+   mẫu vòng 2:    ✅ qwen3_4b_lora_random/selections/round_02_selected.csv
+ round  train_size  val_macro_f1  val_acc  test_macro_f1  test_acc
+     1         500        0.7892   0.8120         0.7599    0.8146
+     2         600        0.8040   0.8253         0.7702    0.8206
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_random/selections/round_02_selected.csv
+   rồi chạy:  python src/av4.py merge
+[07:04:53] === Vòng 3 (random, K=100) ===  (root=qwen3_4b_lora_random)
+[07:04:53] Train vòng 3  (n_train=700 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+[07:04:58] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+Map:   0%|          | 0/700 [00:00<?, ? examples/s]
+Map: 100%|██████████| 700/700 [00:00<00:00, 1806.78 examples/s]
+Map: 100%|██████████| 700/700 [00:00<00:00, 1800.72 examples/s]
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+                                                
+{'loss': 2.0344, 'grad_norm': 0.8176621794700623, 'learning_rate': 9.85690820162878e-05, 'epoch': 0.57}
+                                                
+{'loss': 1.145, 'grad_norm': 0.27476778626441956, 'learning_rate': 8.760845670538387e-05, 'epoch': 1.14}
+                                                
+{'loss': 1.0947, 'grad_norm': 0.2870493233203888, 'learning_rate': 6.816069955346985e-05, 'epoch': 1.71}
+                                                
+{'loss': 0.9924, 'grad_norm': 0.33993086218833923, 'learning_rate': 4.461460216274445e-05, 'epoch': 2.29}
+                                                 
+{'loss': 0.9989, 'grad_norm': 0.40570083260536194, 'learning_rate': 2.22838320006563e-05, 'epoch': 2.86}
+                                                 
+{'loss': 1.009, 'grad_norm': 0.37976640462875366, 'learning_rate': 6.207792623741249e-06, 'epoch': 3.43}
+                                                 
+{'loss': 0.9307, 'grad_norm': 0.30357563495635986, 'learning_rate': 1.4377267342158274e-08, 'epoch': 4.0}
+                                                 
+{'train_runtime': 279.77, 'train_samples_per_second': 10.008, 'train_steps_per_second': 0.5, 'train_loss': 1.1721649714878628, 'epoch': 4.0}
+[07:09:47] Xong train vòng 3  (secs=294 adapter=qwen3_4b_lora_random/round_03)
+[07:09:49] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[W1129 07:09:52.117651639 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 07:10:03.882770359 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 07:10:04.319402192 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 07:10:04.582096999 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[07:10:10] VAL vòng 3  (macro_f1=0.7971 acc=0.8167)
+[07:10:12] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[W1129 07:10:19.058123194 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8192000, total: 33668726784).
+[07:10:26] TEST vòng 3  (macro_f1=0.7589 acc=0.8106)
+[07:10:26] Đã chọn ngẫu nhiên 100 câu  (prefilled=0 file=qwen3_4b_lora_random/selections/round_03_selected.csv)
+== qwen3_4b_lora_random | vòng hiện tại: 3
+   có nhãn: train=700 val=1500 test=998 | pool chưa nhãn: 11300
+   adapter vòng 3: ✅ qwen3_4b_lora_random/round_03
+   mẫu vòng 3:    ✅ qwen3_4b_lora_random/selections/round_03_selected.csv
+ round  train_size  val_macro_f1  val_acc  test_macro_f1  test_acc
+     1         500        0.7892   0.8120         0.7599    0.8146
+     2         600        0.8040   0.8253         0.7702    0.8206
+     3         700        0.7971   0.8167         0.7589    0.8106
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_random/selections/round_03_selected.csv
+   rồi chạy:  python src/av4.py merge
+[07:21:15] === Vòng 4 (random, K=100) ===  (root=qwen3_4b_lora_random)
+[07:21:15] Train vòng 4  (n_train=800 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+[07:21:20] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+Map:   0%|          | 0/800 [00:00<?, ? examples/s]
+Map: 100%|██████████| 800/800 [00:00<00:00, 1702.68 examples/s]
+Map: 100%|██████████| 800/800 [00:00<00:00, 1697.52 examples/s]
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+                                                
+{'loss': 2.0372, 'grad_norm': 1.251248836517334, 'learning_rate': 9.911436253643445e-05, 'epoch': 0.5}
+                                                
+{'loss': 1.1815, 'grad_norm': 0.33719611167907715, 'learning_rate': 9.105746045668521e-05, 'epoch': 1.0}
+                                                
+{'loss': 1.101, 'grad_norm': 0.2795369327068329, 'learning_rate': 7.590135046865651e-05, 'epoch': 1.5}
+                                                
+{'loss': 1.0797, 'grad_norm': 0.340959757566452, 'learning_rate': 5.6266661678215216e-05, 'epoch': 2.0}
+                                                 
+{'loss': 1.0333, 'grad_norm': 0.4175306260585785, 'learning_rate': 3.554841015277641e-05, 'epoch': 2.5}
+                                                 
+{'loss': 0.9957, 'grad_norm': 0.37271884083747864, 'learning_rate': 1.7328969800494726e-05, 'epoch': 3.0}
+                                                 
+{'loss': 0.9661, 'grad_norm': 0.42343658208847046, 'learning_rate': 4.758647376699032e-06, 'epoch': 3.5}
+                                                 
+{'loss': 0.9641, 'grad_norm': 0.3986648619174957, 'learning_rate': 1.096582625772502e-08, 'epoch': 4.0}
+                                                 
+{'train_runtime': 323.4834, 'train_samples_per_second': 9.892, 'train_steps_per_second': 0.495, 'train_loss': 1.1698252439498902, 'epoch': 4.0}
+[07:26:53] Xong train vòng 4  (secs=338 adapter=qwen3_4b_lora_random/round_04)
+[07:26:55] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[W1129 07:26:58.137874213 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 07:27:09.929067409 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 07:27:10.370677248 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 07:27:10.632728278 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[07:27:16] VAL vòng 4  (macro_f1=0.8023 acc=0.8240)
+[07:27:18] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[W1129 07:27:23.026136698 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8192000, total: 33668726784).
+[W1129 07:27:28.940814675 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10289152, total: 33668726784).
+[07:27:33] TEST vòng 4  (macro_f1=0.7667 acc=0.8176)
+[07:27:33] Đã chọn ngẫu nhiên 100 câu  (prefilled=0 file=qwen3_4b_lora_random/selections/round_04_selected.csv)
+== qwen3_4b_lora_random | vòng hiện tại: 4
+   có nhãn: train=800 val=1500 test=998 | pool chưa nhãn: 11200
+   adapter vòng 4: ✅ qwen3_4b_lora_random/round_04
+   mẫu vòng 4:    ✅ qwen3_4b_lora_random/selections/round_04_selected.csv
+ round  train_size  val_macro_f1  val_acc  test_macro_f1  test_acc
+     1         500        0.7892   0.8120         0.7599    0.8146
+     2         600        0.8040   0.8253         0.7702    0.8206
+     3         700        0.7971   0.8167         0.7589    0.8106
+     4         800        0.8023   0.8240         0.7667    0.8176
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_random/selections/round_04_selected.csv
+   rồi chạy:  python src/av4.py merge
+[07:36:40] === Vòng 5 (random, K=100) ===  (root=qwen3_4b_lora_random)
+[07:36:40] Train vòng 5  (n_train=900 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+[07:36:46] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+Map:   0%|          | 0/900 [00:00<?, ? examples/s]
+Map: 100%|██████████| 900/900 [00:00<00:00, 1709.26 examples/s]
+Map: 100%|██████████| 900/900 [00:00<00:00, 1704.08 examples/s]
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+                                                
+{'loss': 2.1179, 'grad_norm': 0.7041764259338379, 'learning_rate': 9.944811858768782e-05, 'epoch': 0.44}
+                                                
+{'loss': 1.1983, 'grad_norm': 0.31686902046203613, 'learning_rate': 9.337851768223589e-05, 'epoch': 0.89}
+[W1129 07:38:44.063098235 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12386304, total: 33668726784).
+[W1129 07:38:44.473849622 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12386304, total: 33668726784).
+                                                
+{'loss': 1.0973, 'grad_norm': 0.2637504041194916, 'learning_rate': 8.138167376304411e-05, 'epoch': 1.33}
+                                                
+{'loss': 1.0946, 'grad_norm': 0.3500019907951355, 'learning_rate': 6.50968362352639e-05, 'epoch': 1.78}
+                                                 
+{'loss': 1.0487, 'grad_norm': 0.3685774505138397, 'learning_rate': 4.674916618377837e-05, 'epoch': 2.22}
+                                                 
+{'loss': 0.9865, 'grad_norm': 0.3904845416545868, 'learning_rate': 2.8845690241625435e-05, 'epoch': 2.67}
+[W1129 07:41:16.587373683 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 07:41:17.912079033 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+                                                 
+{'loss': 1.0454, 'grad_norm': 0.39457499980926514, 'learning_rate': 1.383274033460169e-05, 'epoch': 3.11}
+                                                 
+{'loss': 0.924, 'grad_norm': 0.39416125416755676, 'learning_rate': 3.7616867539624734e-06, 'epoch': 3.56}
+                                                 
+{'loss': 0.9611, 'grad_norm': 0.43314483761787415, 'learning_rate': 8.63880833197328e-09, 'epoch': 4.0}
+                                                 
+{'train_runtime': 367.1899, 'train_samples_per_second': 9.804, 'train_steps_per_second': 0.49, 'train_loss': 1.1637524604797362, 'epoch': 4.0}
+[07:43:02] Xong train vòng 5  (secs=381 adapter=qwen3_4b_lora_random/round_05)
+[07:43:04] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[W1129 07:43:07.119952771 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 33668726784).
+[W1129 07:43:18.898622197 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 33668726784).
+[W1129 07:43:19.335300993 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 33668726784).
+[W1129 07:43:19.597260897 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 33668726784).
+[07:43:25] VAL vòng 5  (macro_f1=0.8041 acc=0.8267)
+[07:43:27] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[W1129 07:43:31.590988286 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8192000, total: 33668726784).
+[07:43:41] TEST vòng 5  (macro_f1=0.7723 acc=0.8236)
+[07:43:41] Đã chọn ngẫu nhiên 100 câu  (prefilled=0 file=qwen3_4b_lora_random/selections/round_05_selected.csv)
+== qwen3_4b_lora_random | vòng hiện tại: 5
+   có nhãn: train=900 val=1500 test=998 | pool chưa nhãn: 11100
+   adapter vòng 5: ✅ qwen3_4b_lora_random/round_05
+   mẫu vòng 5:    ✅ qwen3_4b_lora_random/selections/round_05_selected.csv
+ round  train_size  val_macro_f1  val_acc  test_macro_f1  test_acc
+     1         500        0.7892   0.8120         0.7599    0.8146
+     2         600        0.8040   0.8253         0.7702    0.8206
+     3         700        0.7971   0.8167         0.7589    0.8106
+     4         800        0.8023   0.8240         0.7667    0.8176
+     5         900        0.8041   0.8267         0.7723    0.8236
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_random/selections/round_05_selected.csv
+   rồi chạy:  python src/av4.py merge
+[07:45:23] === Vòng 6 (random, K=100) ===  (root=qwen3_4b_lora_random)
+[07:45:23] Train vòng 6  (n_train=1000 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+[07:45:28] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+Map:   0%|          | 0/1000 [00:00<?, ? examples/s]
+Map: 100%|██████████| 1000/1000 [00:00<00:00, 1706.91 examples/s]
+Map: 100%|██████████| 1000/1000 [00:00<00:00, 1702.33 examples/s]
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+[W1129 07:45:50.193724643 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8192000, total: 33668726784).
+[W1129 07:45:51.744555490 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8192000, total: 33668726784).
+                                                
+{'loss': 2.0581, 'grad_norm': 0.8167065978050232, 'learning_rate': 9.965831581624871e-05, 'epoch': 0.4}
+                                                
+{'loss': 1.2018, 'grad_norm': 0.2857200801372528, 'learning_rate': 9.49965261014704e-05, 'epoch': 0.8}
+                                                
+{'loss': 1.1044, 'grad_norm': 0.33417052030563354, 'learning_rate': 8.535533905932738e-05, 'epoch': 1.2}
+[W1129 07:47:54.493116284 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+                                                
+{'loss': 1.0758, 'grad_norm': 0.31137362122535706, 'learning_rate': 7.180166596385914e-05, 'epoch': 1.6}
+                                                 
+{'loss': 1.0886, 'grad_norm': 0.38965266942977905, 'learning_rate': 5.583538090390882e-05, 'epoch': 2.0}
+                                                 
+{'loss': 1.0243, 'grad_norm': 0.41417160630226135, 'learning_rate': 3.922334199150432e-05, 'epoch': 2.4}
+                                                 
+{'loss': 0.9806, 'grad_norm': 0.4771181046962738, 'learning_rate': 2.3803867633181574e-05, 'epoch': 2.8}
+                                                 
+{'loss': 0.9634, 'grad_norm': 0.4196861982345581, 'learning_rate': 1.1283304875289336e-05, 'epoch': 3.2}
+                                                 
+{'loss': 0.9524, 'grad_norm': 0.4219079613685608, 'learning_rate': 3.0472019397761064e-06, 'epoch': 3.6}
+[W1129 07:52:01.983653857 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+                                                 
+{'loss': 0.9265, 'grad_norm': 0.44301632046699524, 'learning_rate': 6.980940707146389e-09, 'epoch': 4.0}
+                                                 
+{'train_runtime': 415.1805, 'train_samples_per_second': 9.634, 'train_steps_per_second': 0.482, 'train_loss': 1.137585048675537, 'epoch': 4.0}
+[07:52:32] Xong train vòng 6  (secs=429 adapter=qwen3_4b_lora_random/round_06)
+[07:52:34] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[W1129 07:52:38.746546597 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 33668726784).
+[W1129 07:52:41.347175784 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 3997696, total: 33668726784).
+[07:52:55] VAL vòng 6  (macro_f1=0.8137 acc=0.8353)
+[07:52:58] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[W1129 07:53:07.228132643 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10289152, total: 33668726784).
+[07:53:11] TEST vòng 6  (macro_f1=0.7663 acc=0.8206)
+[07:53:11] Đã chọn ngẫu nhiên 100 câu  (prefilled=0 file=qwen3_4b_lora_random/selections/round_06_selected.csv)
+== qwen3_4b_lora_random | vòng hiện tại: 6
+   có nhãn: train=1000 val=1500 test=998 | pool chưa nhãn: 11000
+   adapter vòng 6: ✅ qwen3_4b_lora_random/round_06
+   mẫu vòng 6:    ✅ qwen3_4b_lora_random/selections/round_06_selected.csv
+ round  train_size  val_macro_f1  val_acc  test_macro_f1  test_acc
+     1         500        0.7892   0.8120         0.7599    0.8146
+     2         600        0.8040   0.8253         0.7702    0.8206
+     3         700        0.7971   0.8167         0.7589    0.8106
+     4         800        0.8023   0.8240         0.7667    0.8176
+     5         900        0.8041   0.8267         0.7723    0.8236
+     6        1000        0.8137   0.8353         0.7663    0.8206
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_random/selections/round_06_selected.csv
+   rồi chạy:  python src/av4.py merge
+[07:55:00] === Vòng 7 (random, K=100) ===  (root=qwen3_4b_lora_random)
+[07:55:00] Train vòng 7  (n_train=1100 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+[07:55:05] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+Map:   0%|          | 0/1100 [00:00<?, ? examples/s]
+Map:  91%|█████████ | 1000/1100 [00:00<00:00, 1719.78 examples/s]
+Map: 100%|██████████| 1100/1100 [00:00<00:00, 1694.76 examples/s]
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+                                                
+{'loss': 2.1549, 'grad_norm': 0.8714030981063843, 'learning_rate': 9.985471028179154e-05, 'epoch': 0.36}
+                                                
+{'loss': 1.191, 'grad_norm': 0.31544482707977295, 'learning_rate': 9.64098037858483e-05, 'epoch': 0.73}
+                                                
+{'loss': 1.1679, 'grad_norm': 0.25252819061279297, 'learning_rate': 8.868073880316124e-05, 'epoch': 1.09}
+[W1129 07:57:40.242930742 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12386304, total: 33668726784).
+[W1129 07:57:41.299249292 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12386304, total: 33668726784).
+                                                
+{'loss': 1.0818, 'grad_norm': 0.3466789126396179, 'learning_rate': 7.73809968966554e-05, 'epoch': 1.45}
+                                                 
+{'loss': 1.0671, 'grad_norm': 0.35234594345092773, 'learning_rate': 6.355367416322779e-05, 'epoch': 1.82}
+                                                 
+{'loss': 1.0458, 'grad_norm': 0.3947201371192932, 'learning_rate': 4.847519147099294e-05, 'epoch': 2.18}
+[W1129 07:59:33.622876111 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 1900544, total: 33668726784).
+                                                 
+{'loss': 0.9908, 'grad_norm': 0.4266153573989868, 'learning_rate': 3.353746613749094e-05, 'epoch': 2.55}
+                                                 
+{'loss': 1.0173, 'grad_norm': 0.4552024304866791, 'learning_rate': 2.011942195769122e-05, 'epoch': 2.91}
+[W1129 08:00:57.446020803 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8192000, total: 33668726784).
+[W1129 08:00:58.762939092 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8192000, total: 33668726784).
+                                                 
+{'loss': 0.923, 'grad_norm': 0.48205703496932983, 'learning_rate': 9.459698683523204e-06, 'epoch': 3.27}
+                                                 
+{'loss': 0.939, 'grad_norm': 0.4569413363933563, 'learning_rate': 2.542311333496622e-06, 'epoch': 3.64}
+                                                 
+{'loss': 0.9296, 'grad_norm': 0.45683443546295166, 'learning_rate': 5.814292768108187e-09, 'epoch': 4.0}
+                                                 
+{'train_runtime': 452.1221, 'train_samples_per_second': 9.732, 'train_steps_per_second': 0.487, 'train_loss': 1.1371170043945313, 'epoch': 4.0}
+[08:02:46] Xong train vòng 7  (secs=466 adapter=qwen3_4b_lora_random/round_07)
+[08:02:48] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[W1129 08:02:51.001183092 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 08:03:02.779453214 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 08:03:03.216166435 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 08:03:03.477025441 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[08:03:09] VAL vòng 7  (macro_f1=0.8114 acc=0.8320)
+[08:03:11] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[W1129 08:03:20.282972429 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10289152, total: 33668726784).
+[W1129 08:03:21.777149193 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10289152, total: 33668726784).
+[W1129 08:03:22.461248973 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 10289152, total: 33668726784).
+[08:03:25] TEST vòng 7  (macro_f1=0.7688 acc=0.8216)
+[08:03:25] Đã chọn ngẫu nhiên 100 câu  (prefilled=0 file=qwen3_4b_lora_random/selections/round_07_selected.csv)
+== qwen3_4b_lora_random | vòng hiện tại: 7
+   có nhãn: train=1100 val=1500 test=998 | pool chưa nhãn: 10900
+   adapter vòng 7: ✅ qwen3_4b_lora_random/round_07
+   mẫu vòng 7:    ✅ qwen3_4b_lora_random/selections/round_07_selected.csv
+ round  train_size  val_macro_f1  val_acc  test_macro_f1  test_acc
+     1         500        0.7892   0.8120         0.7599    0.8146
+     2         600        0.8040   0.8253         0.7702    0.8206
+     3         700        0.7971   0.8167         0.7589    0.8106
+     4         800        0.8023   0.8240         0.7667    0.8176
+     5         900        0.8041   0.8267         0.7723    0.8236
+     6        1000        0.8137   0.8353         0.7663    0.8206
+     7        1100        0.8114   0.8320         0.7688    0.8216
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_random/selections/round_07_selected.csv
+   rồi chạy:  python src/av4.py merge
+[08:05:19] === Vòng 8 (random, K=100) ===  (root=qwen3_4b_lora_random)
+[08:05:19] Train vòng 8  (n_train=1200 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+[08:05:25] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+Map:   0%|          | 0/1200 [00:00<?, ? examples/s]
+Map:  83%|████████▎ | 1000/1200 [00:00<00:00, 1728.54 examples/s]
+Map: 100%|██████████| 1200/1200 [00:00<00:00, 1714.21 examples/s]
+Map: 100%|██████████| 1200/1200 [00:00<00:00, 1714.80 examples/s]
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+                                                
+{'loss': 2.2016, 'grad_norm': 1.0941126346588135, 'learning_rate': 9.992203820909906e-05, 'epoch': 0.33}
+[W1129 08:06:35.741849038 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12386304, total: 33668726784).
+[W1129 08:06:35.075516822 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12386304, total: 33668726784).
+[W1129 08:06:36.848941497 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 12386304, total: 33668726784).
+                                                
+{'loss': 1.2306, 'grad_norm': 0.33453238010406494, 'learning_rate': 9.721881851187406e-05, 'epoch': 0.67}
+                                                
+{'loss': 1.1592, 'grad_norm': 0.28601160645484924, 'learning_rate': 9.085724491675642e-05, 'epoch': 1.0}
+                                                
+{'loss': 1.111, 'grad_norm': 0.36455675959587097, 'learning_rate': 8.133019056822304e-05, 'epoch': 1.33}
+                                                 
+{'loss': 1.0665, 'grad_norm': 0.3672216534614563, 'learning_rate': 6.937577932260515e-05, 'epoch': 1.67}
+                                                 
+{'loss': 1.0919, 'grad_norm': 0.38684678077697754, 'learning_rate': 5.5920198415325064e-05, 'epoch': 2.0}
+                                                 
+{'loss': 1.0194, 'grad_norm': 0.45887553691864014, 'learning_rate': 4.2005940615408264e-05, 'epoch': 2.33}
+[W1129 08:10:49.547270393 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 08:10:50.863328395 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+                                                 
+{'loss': 0.9817, 'grad_norm': 0.41545170545578003, 'learning_rate': 2.8711035421746367e-05, 'epoch': 2.67}
+                                                 
+{'loss': 0.9646, 'grad_norm': 0.487775593996048, 'learning_rate': 1.7065526994065973e-05, 'epoch': 3.0}
+                                                 
+{'loss': 0.9143, 'grad_norm': 0.4958136975765228, 'learning_rate': 7.971669825215788e-06, 'epoch': 3.33}
+                                                 
+{'loss': 0.9485, 'grad_norm': 0.5508533120155334, 'learning_rate': 2.134025123396638e-06, 'epoch': 3.67}
+[W1129 08:13:11.630315562 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+                                                 
+{'loss': 0.9201, 'grad_norm': 0.5462949872016907, 'learning_rate': 4.873799534788059e-09, 'epoch': 4.0}
+                                                 
+{'train_runtime': 496.328, 'train_samples_per_second': 9.671, 'train_steps_per_second': 0.484, 'train_loss': 1.134118946393331, 'epoch': 4.0}
+[08:13:50] Xong train vòng 8  (secs=510 adapter=qwen3_4b_lora_random/round_08)
+[08:13:52] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[W1129 08:13:55.233424700 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 08:14:06.007824521 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 08:14:07.444806136 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[W1129 08:14:08.706434712 CUDACachingAllocator.cpp:528] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 6094848, total: 33668726784).
+[08:14:13] VAL vòng 8  (macro_f1=0.8083 acc=0.8307)
+[08:14:15] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+[08:14:28] TEST vòng 8  (macro_f1=0.7656 acc=0.8176)
+[08:14:28] Đã chọn ngẫu nhiên 100 câu  (prefilled=0 file=qwen3_4b_lora_random/selections/round_08_selected.csv)
+== qwen3_4b_lora_random | vòng hiện tại: 8
+   có nhãn: train=1200 val=1500 test=998 | pool chưa nhãn: 10800
+   adapter vòng 8: ✅ qwen3_4b_lora_random/round_08
+   mẫu vòng 8:    ✅ qwen3_4b_lora_random/selections/round_08_selected.csv
+ round  train_size  val_macro_f1  val_acc  test_macro_f1  test_acc
+     1         500        0.7892   0.8120         0.7599    0.8146
+     2         600        0.8040   0.8253         0.7702    0.8206
+     3         700        0.7971   0.8167         0.7589    0.8106
+     4         800        0.8023   0.8240         0.7667    0.8176
+     5         900        0.8041   0.8267         0.7723    0.8236
+     6        1000        0.8137   0.8353         0.7663    0.8206
+     7        1100        0.8114   0.8320         0.7688    0.8216
+     8        1200        0.8083   0.8307         0.7656    0.8176
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_random/selections/round_08_selected.csv
+   rồi chạy:  python src/av4.py merge
