@@ -30,6 +30,7 @@ def main():
     ap.add_argument("--model", default="")
     ap.add_argument("--load", action="store_true")
     ap.add_argument("--4bit", dest="four_bit", action="store_true")
+    ap.add_argument("--cuda", default="cu132", help="tag wheel torch mong đợi, vd. cu132 -> CUDA 13.2")
     a = ap.parse_args()
 
     print(f"Python {sys.version.split()[0]}")
@@ -42,8 +43,8 @@ def main():
                                        "--format=csv,noheader"], text=True).strip()
         print(f"GPU: {out}")
         drv = int(out.split(",")[1].strip().split(".")[0])
-        line(OK if drv >= 580 else (WARN if drv >= 570 else FAIL),
-             f"Driver {drv} (cu130 cần >= 580, cu128 cần >= 570)")
+        line(OK if drv >= 595 else (WARN if drv >= 580 else FAIL),
+             f"Driver {drv} (CUDA 13.2 khuyến nghị >= 595; 580–594 chạy nhờ minor-version compatibility)")
     except Exception as e:
         line(FAIL, f"Không chạy được nvidia-smi: {e}")
 
@@ -78,6 +79,11 @@ def main():
     cap = torch.cuda.get_device_capability(0)
     arch = torch.cuda.get_arch_list()
     print(f"torch CUDA {torch.version.cuda}, device {torch.cuda.get_device_name(0)}, capability sm_{cap[0]}{cap[1]}")
+    tag = a.cuda.replace("cu", "")
+    want = f"{tag[:-1]}.{tag[-1]}" if tag.isdigit() and len(tag) >= 3 else ""
+    if want:
+        got = str(torch.version.cuda or "")
+        line(OK if got.startswith(want) else WARN, f"torch build CUDA {got} (mong đợi {want} từ --cuda {a.cuda})")
     need = f"sm_{cap[0]}{cap[1]}"
     line(OK if need in arch else FAIL, f"Wheel torch có kernel {need}: {need in arch} (arch list: {arch})")
     line(OK if torch.cuda.is_bf16_supported() else FAIL, "bf16 support")
@@ -102,7 +108,9 @@ def main():
         opt.step()
         line(OK, "paged_adamw_8bit chạy được")
     except Exception as e:
-        line(FAIL, f"bitsandbytes lỗi (nếu báo thiếu libbitsandbytes_cudaXXX: thử BNB_CUDA_VERSION=128): {e}")
+        # bf16 (mặc định av3) không dùng bitsandbytes -> chỉ cảnh báo
+        line(WARN, f"bitsandbytes lỗi – chỉ cần khi bật 4-bit. Nếu báo thiếu libbitsandbytes_cuda132: "
+                   f"thử BNB_CUDA_VERSION=130 hoặc nâng bitsandbytes: {e}")
 
     # ---- Đĩa
     free_gb = shutil.disk_usage(".").free / 1e9
