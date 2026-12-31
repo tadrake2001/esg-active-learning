@@ -15,7 +15,7 @@ env/setup_5090.sh          Cài môi trường trên máy RTX 5090 (driver, torc
 env/requirements-5090.txt  Thư viện Python (torch cài riêng trong setup)
 env/check_env.py           Kiểm tra driver / CUDA / sm_120 / bitsandbytes / model, đo tốc độ
 env/save_4bit_base.py      (Tuỳ chọn, chỉ khi dùng 4-bit) lưu sẵn base dạng NF4
-data/esg_master.csv        Dữ liệu: 500 train / 1500 val / 998 test có nhãn, 11 500 pool chưa nhãn
+data/esg_master.csv        Dữ liệu: 500 train / 1500 val / 1000 test có nhãn, 11 500 pool chưa nhãn
 ```
 
 ## Cài đặt (RTX 5090)
