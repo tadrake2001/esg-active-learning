@@ -1,0 +1,410 @@
+[09:52:45] Khởi tạo xong  (root=qwen3_4b_lora_entropy k=100)
+
+== qwen3_4b_lora_entropy | vòng hiện tại: 1
+   có nhãn: train=500 val=1500 test=1500 | pool chưa nhãn: 11500
+   adapter vòng 1: — qwen3_4b_lora_entropy/round_01
+   mẫu vòng 1:    — qwen3_4b_lora_entropy/selections/round_01_selected.csv
+
+[09:52:48] === Vòng 1 (entropy_decremental, K=150) ===  (root=qwen3_4b_lora_entropy)
+[09:52:48] Train vòng 1  (n_train=500 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+[09:52:54] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+
+{'loss': 1.9076, 'grad_norm': 0.41909781098365784, 'learning_rate': 9.535454568671704e-05, 'epoch': 0.8}
+
+{'loss': 1.0583, 'grad_norm': 0.3186231255531311, 'learning_rate': 7.255050596080509e-05, 'epoch': 1.6}
+
+{'loss': 1.003, 'grad_norm': 0.32771551609039307, 'learning_rate': 4.0040700744808204e-05, 'epoch': 2.4}
+
+{'loss': 0.9555, 'grad_norm': 0.32129383087158203, 'learning_rate': 1.1817390172633403e-05, 'epoch': 3.2}
+
+{'loss': 0.9559, 'grad_norm': 0.2856817841529846, 'learning_rate': 2.792181348726941e-08, 'epoch': 4.0}
+
+{'train_runtime': 124.9676, 'train_samples_per_second': 16.004, 'train_steps_per_second': 0.8, 'train_loss': 1.1760757637023926, 'epoch': 4.0}
+
+[09:55:12] Xong train vòng 1  (secs=144 adapter=qwen3_4b_lora_entropy/round_01)
+
+[09:55:14] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+
+[09:55:40] VAL vòng 1  (macro_f1=0.7939 acc=0.8153)
+
+[09:55:42] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+
+[09:58:14] Đã chọn 150 câu kém chắc chắn nhất  (pool=11500 uncert=1.2916..1.3824 prefilled=101 file=qwen3_4b_lora_entropy/selections/round_01_selected.csv)
+
+== qwen3_4b_lora_entropy | vòng hiện tại: 1
+   có nhãn: train=500 val=1500 test=1500 | pool chưa nhãn: 11500
+   adapter vòng 1: ✅ qwen3_4b_lora_entropy/round_01
+   mẫu vòng 1:    ✅ qwen3_4b_lora_entropy/selections/round_01_selected.csv
+
+ round  train_size  val_macro_f1  val_acc
+     1         500        0.7939   0.8153
+
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_entropy/selections/round_01_selected.csv
+   rồi chạy:  python src/av6.py merge
+
+ROUND_EXIT 1 0
+[10:00:19] Kho nhãn: +49 mới, 0 ghi đè  (source=merge entropy_decremental r1 total=749)
+[10:00:19] Merge 150 nhãn -> TRAIN. Sang vòng 2  (train=650)
+[10:00:22] === Vòng 2 (entropy_decremental, K=150) ===  (root=qwen3_4b_lora_entropy)
+[10:00:22] Train vòng 2  (n_train=650 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+[10:00:28] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+
+{'loss': 2.0897, 'grad_norm': 0.7806468605995178, 'learning_rate': 9.807083650061063e-05, 'epoch': 0.62}
+
+{'loss': 1.1886, 'grad_norm': 0.2967475950717926, 'learning_rate': 8.535533905932738e-05, 'epoch': 1.22}
+
+{'loss': 1.151, 'grad_norm': 0.3427509367465973, 'learning_rate': 6.37548056377239e-05, 'epoch': 1.83}
+
+{'loss': 1.1081, 'grad_norm': 0.3452526032924652, 'learning_rate': 3.869759647081326e-05, 'epoch': 2.43}
+
+{'loss': 1.0137, 'grad_norm': 0.33006933331489563, 'learning_rate': 1.648075780218607e-05, 'epoch': 3.03}
+
+{'loss': 1.0213, 'grad_norm': 0.38111788034439087, 'learning_rate': 2.6875315464081564e-06, 'epoch': 3.65}
+
+{'train_runtime': 201.5939, 'train_samples_per_second': 12.897, 'train_steps_per_second': 0.655, 'train_loss': 1.2429543914216938, 'epoch': 4.0}
+
+[10:04:04] Xong train vòng 2  (secs=222 adapter=qwen3_4b_lora_entropy/round_02)
+
+[10:04:06] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+
+[10:04:33] VAL vòng 2  (macro_f1=0.8107 acc=0.8313)
+
+[10:04:35] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+
+[10:07:04] Đã chọn 150 câu kém chắc chắn nhất  (pool=11350 uncert=1.2525..1.3811 prefilled=101 file=qwen3_4b_lora_entropy/selections/round_02_selected.csv)
+
+== qwen3_4b_lora_entropy | vòng hiện tại: 2
+   có nhãn: train=650 val=1500 test=1500 | pool chưa nhãn: 11350
+   adapter vòng 2: ✅ qwen3_4b_lora_entropy/round_02
+   mẫu vòng 2:    ✅ qwen3_4b_lora_entropy/selections/round_02_selected.csv
+
+ round  train_size  val_macro_f1  val_acc
+     1         500        0.7939   0.8153
+     2         650        0.8107   0.8313
+
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_entropy/selections/round_02_selected.csv
+   rồi chạy:  python src/av6.py merge
+
+ROUND_EXIT 2 0
+[10:08:34] Kho nhãn: +49 mới, 0 ghi đè  (source=merge entropy_decremental r2 total=798)
+[10:08:34] Merge 150 nhãn -> TRAIN. Sang vòng 3  (train=800)
+[10:08:37] === Vòng 3 (entropy_decremental, K=100) ===  (root=qwen3_4b_lora_entropy)
+[10:08:37] Train vòng 3  (n_train=800 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+[10:08:43] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+
+{'loss': 2.0932, 'grad_norm': 1.3169276714324951, 'learning_rate': 9.911436253643445e-05, 'epoch': 0.5}
+
+{'loss': 1.2843, 'grad_norm': 0.29194366931915283, 'learning_rate': 9.105746045668521e-05, 'epoch': 1.0}
+
+{'loss': 1.2141, 'grad_norm': 0.3212603032588959, 'learning_rate': 7.590135046865651e-05, 'epoch': 1.5}
+
+{'loss': 1.184, 'grad_norm': 0.341836154460907, 'learning_rate': 5.6266661678215216e-05, 'epoch': 2.0}
+
+{'loss': 1.1129, 'grad_norm': 0.43262961506843567, 'learning_rate': 3.554841015277641e-05, 'epoch': 2.5}
+
+{'loss': 1.1165, 'grad_norm': 0.3771757185459137, 'learning_rate': 1.7328969800494726e-05, 'epoch': 3.0}
+
+{'loss': 1.06, 'grad_norm': 0.443678081035614, 'learning_rate': 4.758647376699032e-06, 'epoch': 3.5}
+
+{'loss': 1.0643, 'grad_norm': 0.4352385699748993, 'learning_rate': 1.096582625772502e-08, 'epoch': 4.0}
+
+{'train_runtime': 387.0486, 'train_samples_per_second': 8.268, 'train_steps_per_second': 0.413, 'train_loss': 1.2661617398262024, 'epoch': 4.0}
+
+[10:15:24] Xong train vòng 3  (secs=406 adapter=qwen3_4b_lora_entropy/round_03)
+
+[10:15:26] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+
+[10:15:53] VAL vòng 3  (macro_f1=0.8089 acc=0.8313)
+
+[10:15:55] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+
+[10:18:24] Đã chọn 100 câu kém chắc chắn nhất  (pool=11200 uncert=1.1979..1.3540 prefilled=53 file=qwen3_4b_lora_entropy/selections/round_03_selected.csv)
+
+== qwen3_4b_lora_entropy | vòng hiện tại: 3
+   có nhãn: train=800 val=1500 test=1500 | pool chưa nhãn: 11200
+   adapter vòng 3: ✅ qwen3_4b_lora_entropy/round_03
+   mẫu vòng 3:    ✅ qwen3_4b_lora_entropy/selections/round_03_selected.csv
+
+ round  train_size  val_macro_f1  val_acc
+     1         500        0.7939   0.8153
+     2         650        0.8107   0.8313
+     3         800        0.8089   0.8313
+
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_entropy/selections/round_03_selected.csv
+   rồi chạy:  python src/av6.py merge
+
+ROUND_EXIT 3 0
+[10:19:16] Kho nhãn: +47 mới, 0 ghi đè  (source=merge entropy_decremental r3 total=845)
+[10:19:16] Merge 100 nhãn -> TRAIN. Sang vòng 4  (train=900)
+[10:19:19] === Vòng 4 (entropy_decremental, K=100) ===  (root=qwen3_4b_lora_entropy)
+[10:19:19] Train vòng 4  (n_train=900 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+[10:19:26] Đã load base  (model=Qwen3-4B mode=bf16 secs=3 attn=sdpa)
+
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+
+{'loss': 2.1866, 'grad_norm': 0.8738158345222473, 'learning_rate': 9.944811858768782e-05, 'epoch': 0.44}
+
+{'loss': 1.2916, 'grad_norm': 0.2645043730735779, 'learning_rate': 9.337851768223589e-05, 'epoch': 0.89}
+
+{'loss': 1.2444, 'grad_norm': 0.3055095374584198, 'learning_rate': 8.138167376304411e-05, 'epoch': 1.33}
+
+{'loss': 1.1532, 'grad_norm': 0.39438971877098083, 'learning_rate': 6.50968362352639e-05, 'epoch': 1.78}
+
+{'loss': 1.0831, 'grad_norm': 0.4474377930164337, 'learning_rate': 4.674916618377837e-05, 'epoch': 2.22}
+
+{'loss': 0.996, 'grad_norm': 0.4675845205783844, 'learning_rate': 2.8845690241625435e-05, 'epoch': 2.67}
+
+{'loss': 1.0765, 'grad_norm': 0.49384960532188416, 'learning_rate': 1.383274033460169e-05, 'epoch': 3.11}
+
+{'loss': 0.9906, 'grad_norm': 0.4796006977558136, 'learning_rate': 3.7616867539624734e-06, 'epoch': 3.56}
+
+{'loss': 0.9726, 'grad_norm': 0.4506172835826874, 'learning_rate': 8.63880833197328e-09, 'epoch': 4.0}
+
+{'train_runtime': 409.3967, 'train_samples_per_second': 8.793, 'train_steps_per_second': 0.44, 'train_loss': 1.2216327879163953, 'epoch': 4.0}
+
+[10:26:28] Xong train vòng 4  (secs=429 adapter=qwen3_4b_lora_entropy/round_04)
+
+[10:26:31] Đã load base  (model=Qwen3-4B mode=bf16 secs=3 attn=sdpa)
+
+[10:26:57] VAL vòng 4  (macro_f1=0.8014 acc=0.8267)
+
+[10:27:00] Đã load base  (model=Qwen3-4B mode=bf16 secs=3 attn=sdpa)
+
+[10:29:23] Đã chọn 100 câu kém chắc chắn nhất  (pool=11100 uncert=1.1616..1.3671 prefilled=51 file=qwen3_4b_lora_entropy/selections/round_04_selected.csv)
+
+== qwen3_4b_lora_entropy | vòng hiện tại: 4
+   có nhãn: train=900 val=1500 test=1500 | pool chưa nhãn: 11100
+   adapter vòng 4: ✅ qwen3_4b_lora_entropy/round_04
+   mẫu vòng 4:    ✅ qwen3_4b_lora_entropy/selections/round_04_selected.csv
+
+ round  train_size  val_macro_f1  val_acc
+     1         500        0.7939   0.8153
+     2         650        0.8107   0.8313
+     3         800        0.8089   0.8313
+     4         900        0.8014   0.8267
+
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_entropy/selections/round_04_selected.csv
+   rồi chạy:  python src/av6.py merge
+
+ROUND_EXIT 4 0
+[10:30:11] Kho nhãn: +49 mới, 0 ghi đè  (source=merge entropy_decremental r4 total=894)
+[10:30:11] Merge 100 nhãn -> TRAIN. Sang vòng 5  (train=1000)
+[10:30:14] === Vòng 5 (entropy_decremental, K=50) ===  (root=qwen3_4b_lora_entropy)
+[10:30:14] Train vòng 5  (n_train=1000 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+[10:30:20] Đã load base  (model=Qwen3-4B mode=bf16 secs=3 attn=sdpa)
+
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+
+{'loss': 2.1034, 'grad_norm': 0.5392152667045593, 'learning_rate': 9.965831581624871e-05, 'epoch': 0.4}
+
+{'loss': 1.3162, 'grad_norm': 0.30117106437683105, 'learning_rate': 9.49965261014704e-05, 'epoch': 0.8}
+
+{'loss': 1.2239, 'grad_norm': 0.34629955887794495, 'learning_rate': 8.535533905932738e-05, 'epoch': 1.2}
+
+{'loss': 1.1653, 'grad_norm': 0.3590478003025055, 'learning_rate': 7.180166596385914e-05, 'epoch': 1.6}
+
+{'loss': 1.1687, 'grad_norm': 0.42833712697029114, 'learning_rate': 5.583538090390882e-05, 'epoch': 2.0}
+
+{'loss': 1.0388, 'grad_norm': 0.4747065007686615, 'learning_rate': 3.922334199150432e-05, 'epoch': 2.4}
+
+{'loss': 1.0271, 'grad_norm': 0.4686166048049927, 'learning_rate': 2.3803867633181574e-05, 'epoch': 2.8}
+
+{'loss': 1.0682, 'grad_norm': 0.5248346328735352, 'learning_rate': 1.1283304875289336e-05, 'epoch': 3.2}
+
+{'loss': 0.9281, 'grad_norm': 0.5827138423919678, 'learning_rate': 3.0472019397761064e-06, 'epoch': 3.6}
+
+{'loss': 0.9536, 'grad_norm': 0.43559008836746216, 'learning_rate': 6.980940707146389e-09, 'epoch': 4.0}
+
+{'train_runtime': 484.6688, 'train_samples_per_second': 8.253, 'train_steps_per_second': 0.413, 'train_loss': 1.199330015182495, 'epoch': 4.0}
+
+[10:38:39] Xong train vòng 5  (secs=505 adapter=qwen3_4b_lora_entropy/round_05)
+
+[10:38:42] Đã load base  (model=Qwen3-4B mode=bf16 secs=3 attn=sdpa)
+
+[10:39:09] VAL vòng 5  (macro_f1=0.8093 acc=0.8333)
+
+[10:39:12] Đã load base  (model=Qwen3-4B mode=bf16 secs=3 attn=sdpa)
+
+[10:41:34] Đã chọn 50 câu kém chắc chắn nhất  (pool=11000 uncert=1.2042..1.3808 prefilled=20 file=qwen3_4b_lora_entropy/selections/round_05_selected.csv)
+
+== qwen3_4b_lora_entropy | vòng hiện tại: 5
+   có nhãn: train=1000 val=1500 test=1500 | pool chưa nhãn: 11000
+   adapter vòng 5: ✅ qwen3_4b_lora_entropy/round_05
+   mẫu vòng 5:    ✅ qwen3_4b_lora_entropy/selections/round_05_selected.csv
+
+ round  train_size  val_macro_f1  val_acc
+     1         500        0.7939   0.8153
+     2         650        0.8107   0.8313
+     3         800        0.8089   0.8313
+     4         900        0.8014   0.8267
+     5        1000        0.8093   0.8333
+
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_entropy/selections/round_05_selected.csv
+   rồi chạy:  python src/av6.py merge
+
+ROUND_EXIT 5 0
+[10:42:17] Kho nhãn: +30 mới, 0 ghi đè  (source=merge entropy_decremental r5 total=924)
+[10:42:17] Merge 50 nhãn -> TRAIN. Sang vòng 6  (train=1050)
+[10:42:20] === Vòng 6 (entropy_decremental, K=50) ===  (root=qwen3_4b_lora_entropy)
+[10:42:20] Train vòng 6  (n_train=1050 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+[10:42:27] Đã load base  (model=Qwen3-4B mode=bf16 secs=3 attn=sdpa)
+
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+
+{'loss': 2.211, 'grad_norm': 0.6061131954193115, 'learning_rate': 9.977586413005531e-05, 'epoch': 0.38}
+
+{'loss': 1.3183, 'grad_norm': 0.32029348611831665, 'learning_rate': 9.584688140963944e-05, 'epoch': 0.76}
+
+{'loss': 1.2449, 'grad_norm': 0.30936872959136963, 'learning_rate': 8.738524578558547e-05, 'epoch': 1.13}
+
+{'loss': 1.1848, 'grad_norm': 0.41030484437942505, 'learning_rate': 7.522751704345887e-05, 'epoch': 1.51}
+
+{'loss': 1.1432, 'grad_norm': 0.4231504201889038, 'learning_rate': 6.0575669293390954e-05, 'epoch': 1.9}
+
+{'loss': 1.0398, 'grad_norm': 0.41149961948394775, 'learning_rate': 4.4878257774169346e-05, 'epoch': 2.27}
+
+{'loss': 1.0735, 'grad_norm': 0.5116854310035706, 'learning_rate': 2.9687207408810557e-05, 'epoch': 2.65}
+
+{'loss': 1.0198, 'grad_norm': 0.537803590297699, 'learning_rate': 1.6504381714107252e-05, 'epoch': 3.02}
+
+{'loss': 0.9229, 'grad_norm': 0.4952276647090912, 'learning_rate': 6.633101032164274e-06, 'epoch': 3.4}
+
+{'loss': 0.9638, 'grad_norm': 0.5735251903533936, 'learning_rate': 1.049289737114273e-06, 'epoch': 3.78}
+
+{'train_runtime': 520.6115, 'train_samples_per_second': 8.067, 'train_steps_per_second': 0.407, 'train_loss': 1.2010845508215562, 'epoch': 4.0}
+
+[10:51:22] Xong train vòng 6  (secs=541 adapter=qwen3_4b_lora_entropy/round_06)
+
+[10:51:24] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+
+[10:51:50] VAL vòng 6  (macro_f1=0.8094 acc=0.8313)
+
+[10:51:53] Đã load base  (model=Qwen3-4B mode=bf16 secs=2 attn=sdpa)
+
+[10:54:15] Đã chọn 50 câu kém chắc chắn nhất  (pool=10950 uncert=1.1956..1.3808 prefilled=18 file=qwen3_4b_lora_entropy/selections/round_06_selected.csv)
+
+== qwen3_4b_lora_entropy | vòng hiện tại: 6
+   có nhãn: train=1050 val=1500 test=1500 | pool chưa nhãn: 10950
+   adapter vòng 6: ✅ qwen3_4b_lora_entropy/round_06
+   mẫu vòng 6:    ✅ qwen3_4b_lora_entropy/selections/round_06_selected.csv
+
+ round  train_size  val_macro_f1  val_acc
+     1         500        0.7939   0.8153
+     2         650        0.8107   0.8313
+     3         800        0.8089   0.8313
+     4         900        0.8014   0.8267
+     5        1000        0.8093   0.8333
+     6        1050        0.8094   0.8313
+
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_entropy/selections/round_06_selected.csv
+   rồi chạy:  python src/av6.py merge
+
+ROUND_EXIT 6 0
+[10:55:00] Kho nhãn: +32 mới, 0 ghi đè  (source=merge entropy_decremental r6 total=956)
+[10:55:00] Merge 50 nhãn -> TRAIN. Sang vòng 7  (train=1100)
+[10:55:03] === Vòng 7 (entropy_decremental, K=50) ===  (root=qwen3_4b_lora_entropy)
+[10:55:03] Train vòng 7  (n_train=1100 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+[10:55:09] Đã load base  (model=Qwen3-4B mode=bf16 secs=3 attn=sdpa)
+
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+
+{'loss': 2.2059, 'grad_norm': 0.6886416673660278, 'learning_rate': 9.985471028179154e-05, 'epoch': 0.36}
+
+{'loss': 1.2977, 'grad_norm': 0.2993808090686798, 'learning_rate': 9.64098037858483e-05, 'epoch': 0.73}
+
+{'loss': 1.2682, 'grad_norm': 0.2641129791736603, 'learning_rate': 8.868073880316124e-05, 'epoch': 1.09}
+
+{'loss': 1.1605, 'grad_norm': 0.3883979320526123, 'learning_rate': 7.73809968966554e-05, 'epoch': 1.45}
+
+{'loss': 1.168, 'grad_norm': 0.41931775212287903, 'learning_rate': 6.355367416322779e-05, 'epoch': 1.82}
+
+{'loss': 1.1063, 'grad_norm': 0.3970947563648224, 'learning_rate': 4.847519147099294e-05, 'epoch': 2.18}
+
+{'loss': 1.0403, 'grad_norm': 0.5755751729011536, 'learning_rate': 3.353746613749094e-05, 'epoch': 2.55}
+
+{'loss': 1.0035, 'grad_norm': 0.5772860050201416, 'learning_rate': 2.011942195769122e-05, 'epoch': 2.91}
+
+{'loss': 0.9973, 'grad_norm': 0.5356901288032532, 'learning_rate': 9.459698683523204e-06, 'epoch': 3.27}
+
+{'loss': 0.9685, 'grad_norm': 0.5923115611076355, 'learning_rate': 2.542311333496622e-06, 'epoch': 3.64}
+
+{'loss': 0.9476, 'grad_norm': 0.532193124294281, 'learning_rate': 5.814292768108187e-09, 'epoch': 4.0}
+
+{'train_runtime': 527.5909, 'train_samples_per_second': 8.34, 'train_steps_per_second': 0.417, 'train_loss': 1.19671894420277, 'epoch': 4.0}
+
+[11:04:11] Xong train vòng 7  (secs=548 adapter=qwen3_4b_lora_entropy/round_07)
+
+[11:04:13] Đã load base  (model=Qwen3-4B mode=bf16 secs=3 attn=sdpa)
+
+[11:04:39] VAL vòng 7  (macro_f1=0.8113 acc=0.8367)
+
+[11:04:42] Đã load base  (model=Qwen3-4B mode=bf16 secs=3 attn=sdpa)
+
+[11:07:03] Đã chọn 50 câu kém chắc chắn nhất  (pool=10900 uncert=1.1377..1.2887 prefilled=18 file=qwen3_4b_lora_entropy/selections/round_07_selected.csv)
+
+== qwen3_4b_lora_entropy | vòng hiện tại: 7
+   có nhãn: train=1100 val=1500 test=1500 | pool chưa nhãn: 10900
+   adapter vòng 7: ✅ qwen3_4b_lora_entropy/round_07
+   mẫu vòng 7:    ✅ qwen3_4b_lora_entropy/selections/round_07_selected.csv
+
+ round  train_size  val_macro_f1  val_acc
+     1         500        0.7939   0.8153
+     2         650        0.8107   0.8313
+     3         800        0.8089   0.8313
+     4         900        0.8014   0.8267
+     5        1000        0.8093   0.8333
+     6        1050        0.8094   0.8313
+     7        1100        0.8113   0.8367
+
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_entropy/selections/round_07_selected.csv
+   rồi chạy:  python src/av6.py merge
+
+ROUND_EXIT 7 0
+[11:08:06] Kho nhãn: +32 mới, 0 ghi đè  (source=merge entropy_decremental r7 total=988)
+[11:08:06] Merge 50 nhãn -> TRAIN. Sang vòng 8  (train=1150)
+[11:08:09] === Vòng 8 (entropy_decremental, K=50) ===  (root=qwen3_4b_lora_entropy)
+[11:08:09] Train vòng 8  (n_train=1150 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+[11:08:15] Đã load base  (model=Qwen3-4B mode=bf16 secs=3 attn=sdpa)
+
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+
+{'loss': 2.2576, 'grad_norm': 0.8051062226295471, 'learning_rate': 9.987025851452639e-05, 'epoch': 0.35}
+
+{'loss': 1.3623, 'grad_norm': 0.4073723256587982, 'learning_rate': 9.679000645102771e-05, 'epoch': 0.7}

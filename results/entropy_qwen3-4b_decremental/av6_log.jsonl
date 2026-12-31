@@ -1,0 +1,74 @@
+{"ts": 1798710765.2784424, "msg": "Khởi tạo xong", "root": "qwen3_4b_lora_entropy", "k": 100}
+{"ts": 1798710768.0744271, "msg": "=== Vòng 1 (entropy_decremental, K=150) ===", "root": "qwen3_4b_lora_entropy"}
+{"ts": 1798710768.0766299, "msg": "Train vòng 1", "n_train": 500, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798710774.2705257, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798710912.3158677, "msg": "Xong train vòng 1", "secs": "144", "adapter": "qwen3_4b_lora_entropy/round_01"}
+{"ts": 1798710914.511472, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798710940.335039, "msg": "VAL vòng 1", "macro_f1": "0.7939", "acc": "0.8153"}
+{"ts": 1798710942.811314, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798711094.192293, "msg": "Đã chọn 150 câu kém chắc chắn nhất", "pool": 11500, "uncert": "1.2916..1.3824", "prefilled": 101, "file": "qwen3_4b_lora_entropy/selections/round_01_selected.csv"}
+{"ts": 1798711219.7831662, "msg": "Kho nhãn: +49 mới, 0 ghi đè", "source": "merge entropy_decremental r1", "total": 749}
+{"ts": 1798711219.7849565, "msg": "Merge 150 nhãn -> TRAIN. Sang vòng 2", "train": 650}
+{"ts": 1798711222.638234, "msg": "=== Vòng 2 (entropy_decremental, K=150) ===", "root": "qwen3_4b_lora_entropy"}
+{"ts": 1798711222.6411695, "msg": "Train vòng 2", "n_train": 650, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798711228.6558743, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798711444.349399, "msg": "Xong train vòng 2", "secs": "222", "adapter": "qwen3_4b_lora_entropy/round_02"}
+{"ts": 1798711446.5617216, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798711473.5808578, "msg": "VAL vòng 2", "macro_f1": "0.8107", "acc": "0.8313"}
+{"ts": 1798711475.9823165, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798711624.3245933, "msg": "Đã chọn 150 câu kém chắc chắn nhất", "pool": 11350, "uncert": "1.2525..1.3811", "prefilled": 101, "file": "qwen3_4b_lora_entropy/selections/round_02_selected.csv"}
+{"ts": 1798711714.9100094, "msg": "Kho nhãn: +49 mới, 0 ghi đè", "source": "merge entropy_decremental r2", "total": 798}
+{"ts": 1798711714.9125476, "msg": "Merge 150 nhãn -> TRAIN. Sang vòng 3", "train": 800}
+{"ts": 1798711717.9298363, "msg": "=== Vòng 3 (entropy_decremental, K=100) ===", "root": "qwen3_4b_lora_entropy"}
+{"ts": 1798711717.9338894, "msg": "Train vòng 3", "n_train": 800, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798711723.9182887, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798712124.2869778, "msg": "Xong train vòng 3", "secs": "406", "adapter": "qwen3_4b_lora_entropy/round_03"}
+{"ts": 1798712126.4769335, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798712153.195183, "msg": "VAL vòng 3", "macro_f1": "0.8089", "acc": "0.8313"}
+{"ts": 1798712155.585818, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798712304.1308846, "msg": "Đã chọn 100 câu kém chắc chắn nhất", "pool": 11200, "uncert": "1.1979..1.3540", "prefilled": 53, "file": "qwen3_4b_lora_entropy/selections/round_03_selected.csv"}
+{"ts": 1798712356.7439835, "msg": "Kho nhãn: +47 mới, 0 ghi đè", "source": "merge entropy_decremental r3", "total": 845}
+{"ts": 1798712356.7465172, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 4", "train": 900}
+{"ts": 1798712359.6973972, "msg": "=== Vòng 4 (entropy_decremental, K=100) ===", "root": "qwen3_4b_lora_entropy"}
+{"ts": 1798712359.700423, "msg": "Train vòng 4", "n_train": 900, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798712366.3655593, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798712788.5779576, "msg": "Xong train vòng 4", "secs": "429", "adapter": "qwen3_4b_lora_entropy/round_04"}
+{"ts": 1798712791.312261, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798712817.2768238, "msg": "VAL vòng 4", "macro_f1": "0.8014", "acc": "0.8267"}
+{"ts": 1798712820.12537, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798712963.9925044, "msg": "Đã chọn 100 câu kém chắc chắn nhất", "pool": 11100, "uncert": "1.1616..1.3671", "prefilled": 51, "file": "qwen3_4b_lora_entropy/selections/round_04_selected.csv"}
+{"ts": 1798713011.3561604, "msg": "Kho nhãn: +49 mới, 0 ghi đè", "source": "merge entropy_decremental r4", "total": 894}
+{"ts": 1798713011.358731, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 5", "train": 1000}
+{"ts": 1798713014.3388238, "msg": "=== Vòng 5 (entropy_decremental, K=50) ===", "root": "qwen3_4b_lora_entropy"}
+{"ts": 1798713014.3415256, "msg": "Train vòng 5", "n_train": 1000, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798713020.9579303, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798713519.7368305, "msg": "Xong train vòng 5", "secs": "505", "adapter": "qwen3_4b_lora_entropy/round_05"}
+{"ts": 1798713522.5826604, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798713549.1743696, "msg": "VAL vòng 5", "macro_f1": "0.8093", "acc": "0.8333"}
+{"ts": 1798713552.1293533, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798713694.6198552, "msg": "Đã chọn 50 câu kém chắc chắn nhất", "pool": 11000, "uncert": "1.2042..1.3808", "prefilled": 20, "file": "qwen3_4b_lora_entropy/selections/round_05_selected.csv"}
+{"ts": 1798713737.7633178, "msg": "Kho nhãn: +30 mới, 0 ghi đè", "source": "merge entropy_decremental r5", "total": 924}
+{"ts": 1798713737.7660291, "msg": "Merge 50 nhãn -> TRAIN. Sang vòng 6", "train": 1050}
+{"ts": 1798713740.9370332, "msg": "=== Vòng 6 (entropy_decremental, K=50) ===", "root": "qwen3_4b_lora_entropy"}
+{"ts": 1798713740.9417078, "msg": "Train vòng 6", "n_train": 1050, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798713747.1507974, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798714282.2422538, "msg": "Xong train vòng 6", "secs": "541", "adapter": "qwen3_4b_lora_entropy/round_06"}
+{"ts": 1798714284.4730597, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798714310.9735029, "msg": "VAL vòng 6", "macro_f1": "0.8094", "acc": "0.8313"}
+{"ts": 1798714313.3881855, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798714455.910787, "msg": "Đã chọn 50 câu kém chắc chắn nhất", "pool": 10950, "uncert": "1.1956..1.3808", "prefilled": 18, "file": "qwen3_4b_lora_entropy/selections/round_06_selected.csv"}
+{"ts": 1798714500.1595879, "msg": "Kho nhãn: +32 mới, 0 ghi đè", "source": "merge entropy_decremental r6", "total": 956}
+{"ts": 1798714500.1620722, "msg": "Merge 50 nhãn -> TRAIN. Sang vòng 7", "train": 1100}
+{"ts": 1798714503.0119987, "msg": "=== Vòng 7 (entropy_decremental, K=50) ===", "root": "qwen3_4b_lora_entropy"}
+{"ts": 1798714503.0147622, "msg": "Train vòng 7", "n_train": 1100, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798714509.6065233, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798715051.0258076, "msg": "Xong train vòng 7", "secs": "548", "adapter": "qwen3_4b_lora_entropy/round_07"}
+{"ts": 1798715053.8295653, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798715079.706917, "msg": "VAL vòng 7", "macro_f1": "0.8113", "acc": "0.8367"}
+{"ts": 1798715082.57603, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798715223.7130783, "msg": "Đã chọn 50 câu kém chắc chắn nhất", "pool": 10900, "uncert": "1.1377..1.2887", "prefilled": 18, "file": "qwen3_4b_lora_entropy/selections/round_07_selected.csv"}
+{"ts": 1798715286.271522, "msg": "Kho nhãn: +32 mới, 0 ghi đè", "source": "merge entropy_decremental r7", "total": 988}
+{"ts": 1798715286.274412, "msg": "Merge 50 nhãn -> TRAIN. Sang vòng 8", "train": 1150}
+{"ts": 1798715289.2504995, "msg": "=== Vòng 8 (entropy_decremental, K=50) ===", "root": "qwen3_4b_lora_entropy"}
+{"ts": 1798715289.2534835, "msg": "Train vòng 8", "n_train": 1150, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798715295.911199, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
