@@ -1,0 +1,95 @@
+{"ts": 1798703572.931005, "msg": "Khởi tạo xong", "root": "qwen3_4b_lora_uncertainty", "k": 100}
+{"ts": 1798703575.804447, "msg": "=== Vòng 1 (uncertainty, K=100) ===", "root": "qwen3_4b_lora_uncertainty"}
+{"ts": 1798703575.8068275, "msg": "Train vòng 1", "n_train": 500, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798703581.9979122, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798703720.856579, "msg": "Xong train vòng 1", "secs": "145", "adapter": "qwen3_4b_lora_uncertainty/round_01"}
+{"ts": 1798703723.0523386, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798703749.550257, "msg": "VAL vòng 1", "macro_f1": "0.7906", "acc": "0.8120"}
+{"ts": 1798703751.8173454, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798703769.9426246, "msg": "TEST vòng 1", "macro_f1": "0.7681", "acc": "0.8210"}
+{"ts": 1798703772.1766565, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798703923.2039196, "msg": "Đã chọn 100 câu kém chắc chắn nhất", "pool": 11500, "uncert": "0.6484..0.7344", "prefilled": 0, "file": "qwen3_4b_lora_uncertainty/selections/round_01_selected.csv"}
+{"ts": 1798703995.3206623, "msg": "Kho nhãn: +100 mới, 0 ghi đè", "source": "merge uncertainty r1", "total": 100}
+{"ts": 1798703995.3229573, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 2", "train": 600}
+{"ts": 1798703998.2009995, "msg": "=== Vòng 2 (uncertainty, K=100) ===", "root": "qwen3_4b_lora_uncertainty"}
+{"ts": 1798703998.2034395, "msg": "Train vòng 2", "n_train": 600, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798704004.2811968, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798704207.6461675, "msg": "Xong train vòng 2", "secs": "209", "adapter": "qwen3_4b_lora_uncertainty/round_02"}
+{"ts": 1798704209.855352, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798704235.9835908, "msg": "VAL vòng 2", "macro_f1": "0.7948", "acc": "0.8173"}
+{"ts": 1798704238.152527, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798704256.1428306, "msg": "TEST vòng 2", "macro_f1": "0.7702", "acc": "0.8240"}
+{"ts": 1798704258.338569, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798704406.4359517, "msg": "Đã chọn 100 câu kém chắc chắn nhất", "pool": 11400, "uncert": "0.6499..0.7103", "prefilled": 0, "file": "qwen3_4b_lora_uncertainty/selections/round_02_selected.csv"}
+{"ts": 1798704456.3633394, "msg": "Kho nhãn: +100 mới, 0 ghi đè", "source": "merge uncertainty r2", "total": 200}
+{"ts": 1798704456.3656528, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 3", "train": 700}
+{"ts": 1798704459.266858, "msg": "=== Vòng 3 (uncertainty, K=100) ===", "root": "qwen3_4b_lora_uncertainty"}
+{"ts": 1798704459.2696567, "msg": "Train vòng 3", "n_train": 700, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798704465.2673695, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798704809.4327939, "msg": "Xong train vòng 3", "secs": "350", "adapter": "qwen3_4b_lora_uncertainty/round_03"}
+{"ts": 1798704811.6021495, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798704839.1274483, "msg": "VAL vòng 3", "macro_f1": "0.8038", "acc": "0.8240"}
+{"ts": 1798704841.348662, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798704859.591724, "msg": "TEST vòng 3", "macro_f1": "0.7670", "acc": "0.8200"}
+{"ts": 1798704861.7962556, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798705009.5826004, "msg": "Đã chọn 100 câu kém chắc chắn nhất", "pool": 11300, "uncert": "0.6165..0.7199", "prefilled": 0, "file": "qwen3_4b_lora_uncertainty/selections/round_03_selected.csv"}
+{"ts": 1798705053.7242408, "msg": "Kho nhãn: +100 mới, 0 ghi đè", "source": "merge uncertainty r3", "total": 300}
+{"ts": 1798705053.7268174, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 4", "train": 800}
+{"ts": 1798705056.6089275, "msg": "=== Vòng 4 (uncertainty, K=100) ===", "root": "qwen3_4b_lora_uncertainty"}
+{"ts": 1798705056.6167746, "msg": "Train vòng 4", "n_train": 800, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798705063.426891, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798705481.09873, "msg": "Xong train vòng 4", "secs": "424", "adapter": "qwen3_4b_lora_uncertainty/round_04"}
+{"ts": 1798705483.844954, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798705510.1698961, "msg": "VAL vòng 4", "macro_f1": "0.8119", "acc": "0.8353"}
+{"ts": 1798705512.919571, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798705531.953416, "msg": "TEST vòng 4", "macro_f1": "0.7846", "acc": "0.8350"}
+{"ts": 1798705534.606065, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798705678.977562, "msg": "Đã chọn 100 câu kém chắc chắn nhất", "pool": 11200, "uncert": "0.5964..0.7178", "prefilled": 0, "file": "qwen3_4b_lora_uncertainty/selections/round_04_selected.csv"}
+{"ts": 1798705727.0377042, "msg": "Kho nhãn: +100 mới, 0 ghi đè", "source": "merge uncertainty r4", "total": 400}
+{"ts": 1798705727.040285, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 5", "train": 900}
+{"ts": 1798705730.0755491, "msg": "=== Vòng 5 (uncertainty, K=100) ===", "root": "qwen3_4b_lora_uncertainty"}
+{"ts": 1798705730.0806134, "msg": "Train vòng 5", "n_train": 900, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798705736.1216652, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798706189.8273704, "msg": "Xong train vòng 5", "secs": "460", "adapter": "qwen3_4b_lora_uncertainty/round_05"}
+{"ts": 1798706192.0331042, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798706218.2284355, "msg": "VAL vòng 5", "macro_f1": "0.8161", "acc": "0.8380"}
+{"ts": 1798706220.448131, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798706240.9420807, "msg": "TEST vòng 5", "macro_f1": "0.7711", "acc": "0.8250"}
+{"ts": 1798706243.1676514, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798706387.4600859, "msg": "Đã chọn 100 câu kém chắc chắn nhất", "pool": 11100, "uncert": "0.5875..0.6970", "prefilled": 0, "file": "qwen3_4b_lora_uncertainty/selections/round_05_selected.csv"}
+{"ts": 1798706430.8357742, "msg": "Kho nhãn: +100 mới, 0 ghi đè", "source": "merge uncertainty r5", "total": 500}
+{"ts": 1798706430.843542, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 6", "train": 1000}
+{"ts": 1798706433.8580375, "msg": "=== Vòng 6 (uncertainty, K=100) ===", "root": "qwen3_4b_lora_uncertainty"}
+{"ts": 1798706433.8647013, "msg": "Train vòng 6", "n_train": 1000, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798706440.408291, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798706962.6117268, "msg": "Xong train vòng 6", "secs": "529", "adapter": "qwen3_4b_lora_uncertainty/round_06"}
+{"ts": 1798706965.3887367, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798706991.0716612, "msg": "VAL vòng 6", "macro_f1": "0.8027", "acc": "0.8260"}
+{"ts": 1798706993.8708951, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798707012.2825274, "msg": "TEST vòng 6", "macro_f1": "0.7695", "acc": "0.8240"}
+{"ts": 1798707015.0039132, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798707156.5435336, "msg": "Đã chọn 100 câu kém chắc chắn nhất", "pool": 11000, "uncert": "0.6000..0.7103", "prefilled": 0, "file": "qwen3_4b_lora_uncertainty/selections/round_06_selected.csv"}
+{"ts": 1798707252.607143, "msg": "Kho nhãn: +100 mới, 0 ghi đè", "source": "merge uncertainty r6", "total": 600}
+{"ts": 1798707252.610029, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 7", "train": 1100}
+{"ts": 1798707255.559647, "msg": "=== Vòng 7 (uncertainty, K=100) ===", "root": "qwen3_4b_lora_uncertainty"}
+{"ts": 1798707255.56912, "msg": "Train vòng 7", "n_train": 1100, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798707262.48764, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798707883.1791031, "msg": "Xong train vòng 7", "secs": "628", "adapter": "qwen3_4b_lora_uncertainty/round_07"}
+{"ts": 1798707885.9175022, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798707911.9420516, "msg": "VAL vòng 7", "macro_f1": "0.8073", "acc": "0.8327"}
+{"ts": 1798707914.7210264, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798707932.999195, "msg": "TEST vòng 7", "macro_f1": "0.7691", "acc": "0.8210"}
+{"ts": 1798707935.688287, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798708075.63817, "msg": "Đã chọn 100 câu kém chắc chắn nhất", "pool": 10900, "uncert": "0.5366..0.6736", "prefilled": 0, "file": "qwen3_4b_lora_uncertainty/selections/round_07_selected.csv"}
+{"ts": 1798708127.7548635, "msg": "Kho nhãn: +100 mới, 0 ghi đè", "source": "merge uncertainty r7", "total": 700}
+{"ts": 1798708127.758786, "msg": "Merge 100 nhãn -> TRAIN. Sang vòng 8", "train": 1200}
+{"ts": 1798708130.5556235, "msg": "=== Vòng 8 (uncertainty, K=100) ===", "root": "qwen3_4b_lora_uncertainty"}
+{"ts": 1798708130.5581372, "msg": "Train vòng 8", "n_train": 1200, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798708136.6544478, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798708775.822048, "msg": "Xong train vòng 8", "secs": "645", "adapter": "qwen3_4b_lora_uncertainty/round_08"}
+{"ts": 1798708778.0139496, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798708804.7317894, "msg": "VAL vòng 8", "macro_f1": "0.8066", "acc": "0.8307"}
+{"ts": 1798708806.970945, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798708825.5146093, "msg": "TEST vòng 8", "macro_f1": "0.7730", "acc": "0.8260"}
+{"ts": 1798708827.6989527, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "2", "attn": "sdpa"}
+{"ts": 1798708966.7129638, "msg": "Đã chọn 100 câu kém chắc chắn nhất", "pool": 10800, "uncert": "0.5404..0.6669", "prefilled": 0, "file": "qwen3_4b_lora_uncertainty/selections/round_08_selected.csv"}
