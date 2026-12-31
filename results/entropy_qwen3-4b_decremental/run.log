@@ -458,3 +458,82 @@ ROUND_EXIT 8 0
 [11:18:56] Đã load base  (model=Qwen3-4B mode=bf16 secs=3 attn=sdpa)
 
 [11:19:23] TEST vòng 8 (VAL cao nhất)  (n=1500 macro_f1=0.7521 acc=0.7993)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+[14:52:32] Đã load base  (model=Qwen3-4B mode=bf16 secs=4 attn=sdpa)
+
+[14:54:49] Đã chọn 50 câu kém chắc chắn nhất  (pool=10850 uncert=1.2063..1.3637 prefilled=25 file=qwen3_4b_lora_entropy/selections/round_08_selected.csv)
+
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_entropy/selections/round_08_selected.csv
+   rồi chạy:  python src/av6.py merge
+
+[14:56:27] Kho nhãn: +25 mới, 0 ghi đè  (source=merge entropy_decremental r8 total=1013)
+[14:56:27] Merge 50 nhãn -> TRAIN. Sang vòng 9  (train=1200)
+[14:56:30] === Vòng 9 (entropy_decremental, K=50) ===  (root=qwen3_4b_lora_entropy)
+[14:56:30] Train vòng 9  (n_train=1200 effective_batch=20 epochs=4 lr=0.0001 grad_ckpt=True)
+/workspace/esg-active-learning/.venv/lib/python3.12/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.57.6. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+
+[14:56:38] Đã load base  (model=Qwen3-4B mode=bf16 secs=3 attn=sdpa)
+
+The model is already on multiple devices. Skipping the move to device specified in `args`.
+
+{'loss': 2.1422, 'grad_norm': 0.6953955888748169, 'learning_rate': 9.992203820909906e-05, 'epoch': 0.33}
+
+{'loss': 1.4103, 'grad_norm': 0.36544230580329895, 'learning_rate': 9.721881851187406e-05, 'epoch': 0.67}
+
+{'loss': 1.2793, 'grad_norm': 0.37256452441215515, 'learning_rate': 9.085724491675642e-05, 'epoch': 1.0}
+
+{'loss': 1.1909, 'grad_norm': 0.42515596747398376, 'learning_rate': 8.133019056822304e-05, 'epoch': 1.33}
+
+{'loss': 1.1361, 'grad_norm': 0.40070033073425293, 'learning_rate': 6.937577932260515e-05, 'epoch': 1.67}
+
+{'loss': 1.1686, 'grad_norm': 0.43050509691238403, 'learning_rate': 5.5920198415325064e-05, 'epoch': 2.0}
+
+{'loss': 0.9972, 'grad_norm': 0.5352277755737305, 'learning_rate': 4.2005940615408264e-05, 'epoch': 2.33}
+
+{'loss': 0.9749, 'grad_norm': 0.505513072013855, 'learning_rate': 2.8711035421746367e-05, 'epoch': 2.67}
+
+{'loss': 1.0863, 'grad_norm': 0.5164104104042053, 'learning_rate': 1.7065526994065973e-05, 'epoch': 3.0}
+
+{'loss': 0.9607, 'grad_norm': 0.6073296666145325, 'learning_rate': 7.971669825215788e-06, 'epoch': 3.33}
+
+{'loss': 0.9878, 'grad_norm': 0.5087741017341614, 'learning_rate': 2.134025123396638e-06, 'epoch': 3.67}
+
+{'loss': 0.9085, 'grad_norm': 0.5030725598335266, 'learning_rate': 4.873799534788059e-09, 'epoch': 4.0}
+
+{'train_runtime': 621.2244, 'train_samples_per_second': 7.727, 'train_steps_per_second': 0.386, 'train_loss': 1.186882742245992, 'epoch': 4.0}
+
+[15:07:12] Xong train vòng 9  (secs=642 adapter=qwen3_4b_lora_entropy/round_09)
+
+[15:07:16] Đã load base  (model=Qwen3-4B mode=bf16 secs=4 attn=sdpa)
+
+[15:07:42] VAL vòng 9  (macro_f1=0.8035 acc=0.8293)
+
+[15:07:46] Đã load base  (model=Qwen3-4B mode=bf16 secs=4 attn=sdpa)
+
+[15:10:00] Đã chọn 50 câu kém chắc chắn nhất  (pool=10800 uncert=1.1327..1.3383 prefilled=16 file=qwen3_4b_lora_entropy/selections/round_09_selected.csv)
+
+== qwen3_4b_lora_entropy | vòng hiện tại: 9
+   có nhãn: train=1200 val=1500 test=1500 | pool chưa nhãn: 10800
+   adapter vòng 9: ✅ qwen3_4b_lora_entropy/round_09
+   mẫu vòng 9:    ✅ qwen3_4b_lora_entropy/selections/round_09_selected.csv
+
+ round  train_size  val_macro_f1  val_acc
+     1         500        0.7939   0.8153
+     2         650        0.8107   0.8313
+     3         800        0.8089   0.8313
+     4         900        0.8014   0.8267
+     5        1000        0.8093   0.8333
+     6        1050        0.8094   0.8313
+     7        1100        0.8113   0.8367
+     8        1150        0.8158   0.8407
+     9        1200        0.8035   0.8293
+
+👉 Điền cột 'label' (E/S/G/N) trong:
+   qwen3_4b_lora_entropy/selections/round_09_selected.csv
+   rồi chạy:  python src/av6.py merge
+
+ROUND_EXIT 9 0

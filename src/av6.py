@@ -13,6 +13,7 @@ Dùng lại train / eval / merge / export của av4 và phần chấm POOL của
   #   điền cột label (E/S/G/N) trong qwen3_4b_lora_entropy/selections/round_XX_selected.csv
   python src/av6.py merge                                    # gộp nhãn vào TRAIN, sang vòng mới
   ... lặp round / merge đến vòng 8 ...
+  python src/av6.py select && python src/av6.py merge        # (tuỳ chọn) chạy tiếp sau vòng 8, rồi round --t-max 20
   python src/av6.py final                                    # chấm TEST cho vòng tốt nhất theo VAL
 """
 import argparse
@@ -45,9 +46,7 @@ def entropy(pool: pd.DataFrame) -> pd.Series:
 
 
 def batch_size(round_no: int) -> int:
-    if int(round_no) not in K_SCHEDULE:
-        die(f"Vòng {round_no} vượt quá {T_MAX} vòng của bản thảo.")
-    return K_SCHEDULE[int(round_no)]
+    return K_SCHEDULE.get(int(round_no), K_SCHEDULE[T_MAX])     # sau vòng 8 giữ 50 câu/vòng
 
 
 def _label_hint(a, sel):
@@ -63,8 +62,8 @@ def cmd_round(a):
     av5.do_train(a, a, root, df, round_no)
     round_log = av4.do_eval(a, a, root, df, round_no, round_log)
     av4.save_state(root, df, round_no, round_log)
-    if round_no >= T_MAX:
-        av4.log(f"Đã đủ {T_MAX} vòng, không chọn thêm mẫu. Chạy tiếp: python src/av6.py final")
+    if round_no >= a.t_max:
+        av4.log(f"Đã đủ {a.t_max} vòng, không chọn thêm mẫu. Chạy tiếp: python src/av6.py final")
         av4._print_status(root, df, round_no, round_log)
         return
     sel = av5.do_select(a, a, root, df, round_no)
@@ -121,6 +120,8 @@ def build_parser() -> argparse.ArgumentParser:
             if act.dest == "k":
                 act.help = "bị bỏ qua: số câu mỗi vòng theo lịch của bản thảo " + str(list(K_SCHEDULE.values()))
     sub.choices["round"].set_defaults(fn=cmd_round, splits=["val"])
+    sub.choices["round"].add_argument("--t-max", type=int, default=T_MAX,
+                                      help="vòng cuối, không chọn thêm mẫu (mặc định theo bản thảo; tăng lên để chạy tiếp)")
     sub.choices["eval"].set_defaults(splits=["val"])
     sub.choices["select"].set_defaults(fn=cmd_select)
     sub.choices["export"].set_defaults(fn=cmd_export)

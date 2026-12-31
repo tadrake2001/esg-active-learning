@@ -78,3 +78,15 @@
 {"ts": 1798715911.4985013, "msg": "Đã đủ 8 vòng, không chọn thêm mẫu. Chạy tiếp: python src/av6.py final"}
 {"ts": 1798715936.355413, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
 {"ts": 1798715963.3391266, "msg": "TEST vòng 8 (VAL cao nhất)", "n": 1500, "macro_f1": "0.7521", "acc": "0.7993"}
+{"ts": 1798728752.1270227, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "4", "attn": "sdpa"}
+{"ts": 1798728889.26274, "msg": "Đã chọn 50 câu kém chắc chắn nhất", "pool": 10850, "uncert": "1.2063..1.3637", "prefilled": 25, "file": "qwen3_4b_lora_entropy/selections/round_08_selected.csv"}
+{"ts": 1798728987.3323946, "msg": "Kho nhãn: +25 mới, 0 ghi đè", "source": "merge entropy_decremental r8", "total": 1013}
+{"ts": 1798728987.3343303, "msg": "Merge 50 nhãn -> TRAIN. Sang vòng 9", "train": 1200}
+{"ts": 1798728990.559156, "msg": "=== Vòng 9 (entropy_decremental, K=50) ===", "root": "qwen3_4b_lora_entropy"}
+{"ts": 1798728990.56244, "msg": "Train vòng 9", "n_train": 1200, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
+{"ts": 1798728998.0637794, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798729632.5402012, "msg": "Xong train vòng 9", "secs": "642", "adapter": "qwen3_4b_lora_entropy/round_09"}
+{"ts": 1798729636.1552212, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "4", "attn": "sdpa"}
+{"ts": 1798729662.046295, "msg": "VAL vòng 9", "macro_f1": "0.8035", "acc": "0.8293"}
+{"ts": 1798729666.0785208, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "4", "attn": "sdpa"}
+{"ts": 1798729800.9177268, "msg": "Đã chọn 50 câu kém chắc chắn nhất", "pool": 10800, "uncert": "1.1327..1.3383", "prefilled": 16, "file": "qwen3_4b_lora_entropy/selections/round_09_selected.csv"}

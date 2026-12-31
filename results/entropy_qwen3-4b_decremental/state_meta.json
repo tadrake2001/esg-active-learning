@@ -1,5 +1,5 @@
 {
-  "round_no": 8,
+  "round_no": 9,
   "round_log": [
     {
       "method": "entropy_decremental",
@@ -128,7 +128,23 @@
       "val_f1_S": 0.8541423565577133,
       "val_f1_G": 0.8417431187647162,
       "val_f1_N": 0.6459330138513885
+    },
+    {
+      "method": "entropy_decremental",
+      "round": 9,
+      "adapter": "qwen3_4b_lora_entropy/round_09",
+      "train_size": 1200,
+      "k": 50,
+      "seed": 2025,
+      "timestamp": 1798729632.5437279,
+      "val_macro_f1": 0.8035247469905127,
+      "val_acc": 0.8293333333333334,
+      "val_n": 1500,
+      "val_f1_E": 0.9257950525013589,
+      "val_f1_S": 0.8418604646145917,
+      "val_f1_G": 0.8275058270052136,
+      "val_f1_N": 0.6189376438408868
     }
   ],
-  "saved_at": 1798715911.4980676
+  "saved_at": 1798729662.2039888
 }
