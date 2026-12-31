@@ -72,3 +72,9 @@
 {"ts": 1798715289.2504995, "msg": "=== Vòng 8 (entropy_decremental, K=50) ===", "root": "qwen3_4b_lora_entropy"}
 {"ts": 1798715289.2534835, "msg": "Train vòng 8", "n_train": 1150, "effective_batch": 20, "epochs": 4, "lr": 0.0001, "grad_ckpt": true}
 {"ts": 1798715295.911199, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798715882.8605976, "msg": "Xong train vòng 8", "secs": "594", "adapter": "qwen3_4b_lora_entropy/round_08"}
+{"ts": 1798715885.6030526, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798715911.359914, "msg": "VAL vòng 8", "macro_f1": "0.8158", "acc": "0.8407"}
+{"ts": 1798715911.4985013, "msg": "Đã đủ 8 vòng, không chọn thêm mẫu. Chạy tiếp: python src/av6.py final"}
+{"ts": 1798715936.355413, "msg": "Đã load base", "model": "Qwen3-4B", "mode": "bf16", "secs": "3", "attn": "sdpa"}
+{"ts": 1798715963.3391266, "msg": "TEST vòng 8 (VAL cao nhất)", "n": 1500, "macro_f1": "0.7521", "acc": "0.7993"}

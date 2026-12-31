@@ -14,10 +14,15 @@ Active Learning theo cách chọn mẫu trong bản thảo (mục 3.3 và 4.3.2)
 | 5 | 1000 | 50 | 0.8093 | 0.8333 | 0.9185 | 0.8473 | 0.8393 | 0.6321 |
 | 6 | 1050 | 50 | 0.8094 | 0.8313 | 0.9205 | 0.8387 | 0.8271 | 0.6513 |
 | 7 | 1100 | 50 | 0.8113 | 0.8367 | 0.9256 | 0.8462 | 0.8385 | 0.6351 |
+| 8 | 1150 | – | 0.8158 | 0.8407 | 0.9215 | 0.8541 | 0.8417 | 0.6459 |
 
 ## Kết quả trên TEST
 
-Đang chạy: mới xong 7/8 vòng, chưa chấm TEST. Vòng có VAL macro-F1 cao nhất tới lúc này: vòng 7.
+TEST chỉ chấm một lần, cho vòng có VAL macro-F1 cao nhất: **vòng 8**.
+
+| Tập | Macro-F1 | Accuracy | F1 E | F1 S | F1 G | F1 N |
+|---|---|---|---|---|---|---|
+| TEST (1500 câu) | 0.7521 | 0.7993 | 0.8637 | 0.8566 | 0.7988 | 0.4893 |
 
 ## Cấu hình
 
