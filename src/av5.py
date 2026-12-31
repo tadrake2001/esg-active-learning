@@ -64,6 +64,11 @@ def do_train(a, cfg, root, df, round_no) -> bool:
     return _av4_do_train(a, cfg, root, df, round_no)
 
 
+def score_uncert(pool: pd.DataFrame) -> pd.Series:
+    """Điểm kém chắc chắn, càng cao càng được chọn trước. av6 thay hàm này bằng entropy."""
+    return 1.0 - pool["pred_conf"].astype(float)
+
+
 def do_select(a, cfg, root, df, round_no) -> str:
     sel = av4.selection_path(root, round_no)
     if os.path.exists(sel) and not a.force_select:
@@ -78,7 +83,7 @@ def do_select(a, cfg, root, df, round_no) -> str:
 
     rows = av4.score_texts(pool["sentence"].astype(str).tolist(), cfg, adapter, desc=f"POOL r{round_no}")
     pool = pool.drop(columns=[c for c in av4.PRED_COLS if c in pool.columns]).join(pd.DataFrame(rows, index=pool.index))
-    pool["uncert"] = 1.0 - pool["pred_conf"].astype(float)
+    pool["uncert"] = score_uncert(pool)
     pool = pool.sort_values(["uncert", "rid"], ascending=[False, True], kind="stable")
 
     os.makedirs(os.path.dirname(sel), exist_ok=True)
